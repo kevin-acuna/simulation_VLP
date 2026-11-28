@@ -440,6 +440,10 @@ called from outside the script).
   Leave-one-orientation-out link prediction (%TEMP%/isac_report/loo_link_prediction.py): NLS on K-1 orientations,
   predicted SNR = 20log10(RSS) + offset of the visited orientations -> RMSE 0.31 dB (max 0.76, n=14), same with
   CSI or pilot; baselines mean-of-visited 1.95 dB, nearest angle 2.09 dB; no-frame pose predicted 13.7 dB (link down).
+- Meeting deck for Rizwana (2026-11-27, `PPTs/colab_single_isac/`, 6 slides, English, ICS terms ToneRMS / AveragedBER /
+  CombinedCriteriaMet / PositionEstimateComputed): `../../isac_colab/.venv/Scripts/python.exe make_assets.py` -> assets/*.png,
+  numbers.json, ISAC_scan_summary_2026-11-23.xlsx (ICS summary.csv columns + new Goodput_Mbps, PositionError_cm from
+  ToneRMS_mV: 13.9/16.1/15.7 cm); `py -3.14 build_deck.py` (imports final_meeting/build_deck.py helpers + master).
 - Known risk: scope over Keysight VISA USB locked up in long database campaigns (see Incident 2026-10-13); the ICS
   capture uses :DIGitize + *OPC? (the safer pattern) but 4 MB WORD transfers. LAN socket is the fallback.
 

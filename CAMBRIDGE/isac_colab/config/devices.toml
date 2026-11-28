@@ -46,7 +46,7 @@ backup_existing = true       # true: back up a DIFFERENT waveform found in the A
 # and the waveform transfer; it does NOT change the vertical scale, coupling, impedance or trigger.
 # --------------------------------------------------------------------------
 [scope]
-address = "USB0::0x0957::0x17BC::MY63420113::0::INSTR"
+address = "USB0::0x0957::0x17BC::MY64080105::0::INSTR"
 timeout_s = 30.0
 channel = 1
 
