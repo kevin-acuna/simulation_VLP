@@ -51,3 +51,24 @@ Avoid: fanned pages, big stat callouts, small-caps headers, accent sub-headings,
   figure was removed at the user's request: `../../isac_colab/.venv/Scripts/python.exe make_isac_link_figure.py`
   (reruns %TEMP%/isac_report/loo_link_prediction.py, else assets/isac_link_prediction.csv) then
   `py -3.14 update_isac_slide.py --figure-only` (swaps only the image, same size and position).
+
+## OPTI-6G Final Event deck (`OPTI-6G/OPTI-6G_Final_Event_UVSQ.pptx`, 2026-11-28)
+Deck edited by Bastien: only the 3D-experiment slides of Kevin's technical part are updated by script ("3D Measurement
+Campaign", "3D Localisation Results", "Machine-Learning Correction of the 3D Estimate", "Error Analysis", found by title).
+Bastien's slides (Accuracy and Coverage, Additional Latency, KPI summary, Main Achievements) quote these numbers too:
+change them only with the user's OK. `OPTI-6G/Final_Event/` = copy of the ArchWG pipeline (same relative paths, own
+results/ and figures/; ArchWG_Presentation outputs untouched):
+`cd Final_Event/scripts/matlab; matlab -batch "run_exp3_analysis"` (all data/2026* sessions, ~4 min), then
+`matlab -batch "make_exp3_figures; export_nls_estimates"`, `cd ..; py -3.14 ml_positioning.py`, `ml_split_check.py`
+(~10 min) and `ml_latency.py` (outputs saved as results/*.txt), `matlab -batch "make_ml_figure"`, then
+`py -3.14 update_final_event_deck.py` (figures swapped in place, numbers replaced inside the runs; back up the deck first,
+`Final_Event/_backup/`). Data of 2026-11-28: 1,036 positions (774 in the 2 m x 2 m zone), 4,144 fixes, 49,728 beam
+powers, 26 sessions (20261118_110343 is empty).
+- Zone-only version (user, 2026-11-28): the main results show ONLY the 2 m x 2 m target zone; the data outside it go to
+  one extra slide "Outside the Coverage Area" (after Error Analysis: full-campaign map and off-axis figure, outside
+  numbers, ML trained on all positions, candidate fixes: neighbouring AP, outer beams, measured LED pattern).
+  `matlab -batch "make_exp3_figures(true)"` -> figures/exp3_*_zone.png + results/exp3_zone_metrics.txt;
+  ml_positioning.py ZONE_ONLY = True (also used by ml_split_check.py / ml_latency.py; the all-position outputs are kept
+  as results/*_alldata.*); then `py -3.14 update_final_event_zone.py` (run once on the deck of update_final_event_deck.py;
+  it also writes the new numbers in Bastien's Accuracy and Coverage, Additional Latency, KPI summary and Main
+  Achievements slides, with the user's OK). Backups in Final_Event/_backup/.

@@ -1,0 +1,23 @@
+4144 fixes, 1036 locations, 1036 vertical / 3108 tilted
+folds: [(828, 208), (829, 207), (829, 207), (829, 207), (829, 207)] (train/test locations)
+NLS             zone vertical  n=  774  median  3.37  P90  6.26  RMSE  4.40  <=5cm  77.1%
+NLS             zone tilt      n= 2322  median  3.53  P90  6.91  RMSE  5.58  <=5cm  73.7%
+NLS             all vertical   n= 1036  median  3.98  P90  8.23  RMSE  5.89  <=5cm  65.0%
+NLS             all tilt       n= 3108  median  4.19  P90  9.80  RMSE  9.39  <=5cm  61.2%
+fingerprint_ET  zone vertical  n=  774  median  3.92  P90 12.34  RMSE  7.55  <=5cm  58.1%
+fingerprint_ET  zone tilt      n= 2322  median  6.45  P90 15.38  RMSE 10.05  <=5cm  39.8%
+fingerprint_ET  all vertical   n= 1036  median  4.40  P90 13.27  RMSE  8.28  <=5cm  53.5%
+fingerprint_ET  all tilt       n= 3108  median  7.53  P90 18.22  RMSE 11.39  <=5cm  34.3%
+fingerprint_NN  zone vertical  n=  774  median  2.12  P90  4.11  RMSE  3.08  <=5cm  95.1%
+fingerprint_NN  zone tilt      n= 2322  median  2.99  P90  6.05  RMSE  4.97  <=5cm  82.0%
+fingerprint_NN  all vertical   n= 1036  median  2.26  P90  4.50  RMSE  3.41  <=5cm  92.6%
+fingerprint_NN  all tilt       n= 3108  median  3.21  P90  6.95  RMSE  5.92  <=5cm  76.4%
+hybrid_ET       zone vertical  n=  774  median  0.76  P90  1.81  RMSE  1.99  <=5cm  99.1%
+hybrid_ET       zone tilt      n= 2322  median  1.07  P90  2.49  RMSE  3.05  <=5cm  97.7%
+hybrid_ET       all vertical   n= 1036  median  0.84  P90  2.11  RMSE  1.96  <=5cm  98.7%
+hybrid_ET       all tilt       n= 3108  median  1.22  P90  3.21  RMSE  3.53  <=5cm  95.1%
+hybrid_NN       zone vertical  n=  774  median  1.20  P90  2.33  RMSE  2.12  <=5cm  99.0%
+hybrid_NN       zone tilt      n= 2322  median  1.57  P90  3.07  RMSE  3.01  <=5cm  97.9%
+hybrid_NN       all vertical   n= 1036  median  1.28  P90  2.55  RMSE  2.12  <=5cm  98.8%
+hybrid_NN       all tilt       n= 3108  median  1.67  P90  3.64  RMSE  3.31  <=5cm  95.5%
+written C:\Users\lisvuser\Documents\Kevin\Software\simulation_VLP\OPTI-6G\Final_Event\results\ml_predictions.csv

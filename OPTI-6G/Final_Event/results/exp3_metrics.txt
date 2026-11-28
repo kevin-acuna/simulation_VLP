@@ -1,0 +1,60 @@
+Vertical instances: 1036 (unique xyz 1036, unique xy 161)
+Tilt instances: 3108
+z levels: [0.4 0.5 0.6 0.7 0.8 0.9 1 1.1]
+x range [-1.00 1.40], y range [-1.20 1.40]
+off-axis range [0.0 64.0] deg, d range [0.90 2.44] m
+[vertical|GLS] all: dir mean 1.15 med 1.08 p90 1.85 | pos mean 5.02 med 3.88 p90 8.90 rmse 6.46
+    offaxis<=25.0 (n=202): dir mean 0.93 p90 1.55 | pos med 2.66 p90 4.16 rmse 2.86 | range|err| med 1.09 p90 2.23 | lateral med 2.28
+    offaxis<=30.0 (n=299): dir mean 0.99 p90 1.54 | pos med 2.72 p90 4.25 rmse 3.71 | range|err| med 1.12 p90 2.55 | lateral med 2.28
+    offaxis<=36.7 (n=459): dir mean 0.99 p90 1.55 | pos med 2.81 p90 4.41 rmse 3.63 | range|err| med 1.33 p90 2.84 | lateral med 2.29
+    offaxis<=40.0 (n=561): dir mean 1.03 p90 1.60 | pos med 3.01 p90 4.89 rmse 3.79 | range|err| med 1.40 p90 3.14 | lateral med 2.50
+    offaxis<=45.0 (n=708): dir mean 1.08 p90 1.67 | pos med 3.27 p90 5.57 rmse 4.08 | range|err| med 1.51 p90 3.58 | lateral med 2.66
+[vertical|WLS] all: dir mean 1.20 med 1.16 p90 1.91 | pos mean 5.14 med 4.12 p90 8.89 rmse 6.54
+    offaxis<=25.0 (n=202): dir mean 1.06 p90 1.74 | pos med 3.06 p90 4.58 rmse 3.21 | range|err| med 1.17 p90 2.24 | lateral med 2.75
+    offaxis<=30.0 (n=299): dir mean 1.13 p90 1.74 | pos med 3.12 p90 4.60 rmse 3.95 | range|err| med 1.19 p90 2.59 | lateral med 2.77
+    offaxis<=36.7 (n=459): dir mean 1.11 p90 1.74 | pos med 3.25 p90 4.85 rmse 3.88 | range|err| med 1.35 p90 2.95 | lateral med 2.72
+    offaxis<=40.0 (n=561): dir mean 1.12 p90 1.73 | pos med 3.38 p90 5.25 rmse 3.98 | range|err| med 1.46 p90 3.14 | lateral med 2.83
+    offaxis<=45.0 (n=708): dir mean 1.16 p90 1.76 | pos med 3.55 p90 5.69 rmse 4.21 | range|err| med 1.53 p90 3.59 | lateral med 2.97
+[vertical|NLS] all: dir mean 1.13 med 1.05 p90 1.86 | pos mean 4.76 med 3.98 p90 8.23 rmse 5.89
+    offaxis<=25.0 (n=202): dir mean 0.74 p90 1.36 | pos med 2.13 p90 3.74 rmse 2.47 | range|err| med 1.06 p90 2.15 | lateral med 1.55
+    offaxis<=30.0 (n=299): dir mean 0.88 p90 1.53 | pos med 2.28 p90 4.70 rmse 3.75 | range|err| med 1.23 p90 3.21 | lateral med 1.67
+    offaxis<=36.7 (n=459): dir mean 0.95 p90 1.65 | pos med 2.67 p90 5.33 rmse 3.88 | range|err| med 1.39 p90 3.78 | lateral med 1.96
+    offaxis<=40.0 (n=561): dir mean 1.01 p90 1.75 | pos med 2.97 p90 5.95 rmse 4.07 | range|err| med 1.52 p90 4.04 | lateral med 2.25
+    offaxis<=45.0 (n=708): dir mean 1.08 p90 1.85 | pos med 3.31 p90 6.26 rmse 4.31 | range|err| med 1.58 p90 4.13 | lateral med 2.62
+[tilt|GLS] all: dir mean 1.23 med 1.15 p90 1.96 | pos mean 6.16 med 4.11 p90 10.79 rmse 10.02
+    offaxis<=25.0 (n=606): dir mean 0.97 p90 1.61 | pos med 2.77 p90 4.18 rmse 2.98 | range|err| med 1.04 p90 2.30 | lateral med 2.33
+    offaxis<=30.0 (n=897): dir mean 1.03 p90 1.59 | pos med 2.86 p90 4.49 rmse 3.86 | range|err| med 1.10 p90 2.64 | lateral med 2.37
+    offaxis<=36.7 (n=1377): dir mean 1.07 p90 1.63 | pos med 3.03 p90 4.98 rmse 4.46 | range|err| med 1.24 p90 3.09 | lateral med 2.46
+    offaxis<=40.0 (n=1683): dir mean 1.10 p90 1.68 | pos med 3.21 p90 5.44 rmse 4.55 | range|err| med 1.31 p90 3.58 | lateral med 2.59
+    offaxis<=45.0 (n=2124): dir mean 1.15 p90 1.78 | pos med 3.46 p90 6.30 rmse 4.81 | range|err| med 1.39 p90 4.06 | lateral med 2.76
+[tilt|WLS] all: dir mean 1.29 med 1.23 p90 2.02 | pos mean 6.28 med 4.28 p90 10.85 rmse 10.10
+    offaxis<=25.0 (n=606): dir mean 1.10 p90 1.79 | pos med 3.16 p90 4.65 rmse 3.32 | range|err| med 1.06 p90 2.28 | lateral med 2.80
+    offaxis<=30.0 (n=897): dir mean 1.17 p90 1.80 | pos med 3.25 p90 4.92 rmse 4.11 | range|err| med 1.08 p90 2.65 | lateral med 2.85
+    offaxis<=36.7 (n=1377): dir mean 1.20 p90 1.81 | pos med 3.42 p90 5.32 rmse 4.66 | range|err| med 1.23 p90 3.06 | lateral med 2.85
+    offaxis<=40.0 (n=1683): dir mean 1.20 p90 1.83 | pos med 3.54 p90 5.79 rmse 4.71 | range|err| med 1.32 p90 3.62 | lateral med 2.96
+    offaxis<=45.0 (n=2124): dir mean 1.23 p90 1.88 | pos med 3.71 p90 6.36 rmse 4.92 | range|err| med 1.41 p90 4.06 | lateral med 3.07
+[tilt|NLS] all: dir mean 1.19 med 1.09 p90 1.98 | pos mean 5.87 med 4.19 p90 9.80 rmse 9.39
+    offaxis<=25.0 (n=606): dir mean 0.75 p90 1.36 | pos med 2.17 p90 3.84 rmse 2.58 | range|err| med 0.99 p90 2.51 | lateral med 1.61
+    offaxis<=30.0 (n=897): dir mean 0.90 p90 1.57 | pos med 2.35 p90 4.90 rmse 3.88 | range|err| med 1.12 p90 3.51 | lateral med 1.75
+    offaxis<=36.7 (n=1377): dir mean 1.01 p90 1.71 | pos med 2.82 p90 5.72 rmse 4.70 | range|err| med 1.29 p90 4.10 | lateral med 2.04
+    offaxis<=40.0 (n=1683): dir mean 1.06 p90 1.82 | pos med 3.13 p90 6.30 rmse 4.79 | range|err| med 1.43 p90 4.41 | lateral med 2.30
+    offaxis<=45.0 (n=2124): dir mean 1.13 p90 1.91 | pos med 3.47 p90 6.85 rmse 4.99 | range|err| med 1.54 p90 4.70 | lateral med 2.60
+
+Target zone |x|,|y| <= 1.0 m: 774 of 1036 positions (vertical), 2322 of 3108 fixes (tilt)
+[vertical|GLS] zone: dir mean 1.06 p90 1.66 | pos mean 3.77 med 3.32 p90 5.80 rmse 4.44 | <=5cm 82.7% || outside: n=262 med 7.11 p90 15.95
+[vertical|WLS] zone: dir mean 1.14 p90 1.76 | pos mean 3.94 med 3.62 p90 5.98 rmse 4.57 | <=5cm 81.3% || outside: n=262 med 6.91 p90 15.98
+[vertical|NLS] zone: dir mean 1.07 p90 1.83 | pos mean 3.75 med 3.37 p90 6.26 rmse 4.40 | <=5cm 77.1% || outside: n=262 med 6.51 p90 13.58
+[tilt|GLS] zone: dir mean 1.13 p90 1.75 | pos mean 4.24 med 3.52 p90 6.70 rmse 5.64 | <=5cm 76.7% || outside: n=786 med 7.60 p90 23.75
+[tilt|WLS] zone: dir mean 1.21 p90 1.85 | pos mean 4.40 med 3.75 p90 6.84 rmse 5.75 | <=5cm 73.9% || outside: n=786 med 7.66 p90 23.68
+[tilt|NLS] zone: dir mean 1.12 p90 1.87 | pos mean 4.20 med 3.53 p90 6.91 rmse 5.58 | <=5cm 73.7% || outside: n=786 med 7.11 p90 21.47
+Orientation repeatability (NLS): 1036 points with 4 PD orientations; pooled within-point angular RMS = 0.727 deg (1.65 cm at range)
+Orientation repeatability (GLS): pooled within-point angular RMS = 0.747 deg (1.76 cm)
+Mean |dir error tilt - dir error vertical| (NLS) = 0.126 deg; median = 0.077
+
+Off-axis bins [0 15 25 35 45 55 70]
+ cnt [63 139 211 295 268 60]
+ dirMed [0.732 0.603 0.912 1.27 1.25 0.983]
+ posMed [1.98 2.18 3.47 4.18 5.39 12.6]
+ posP90 [3.27 3.92 6.25 7.03 9.03 22.7]
+ latMed [1.65 1.48 2.35 3.37 3.69 3.33]
+ rngMed [0.995 1.13 1.97 2.02 3.16 12.1]

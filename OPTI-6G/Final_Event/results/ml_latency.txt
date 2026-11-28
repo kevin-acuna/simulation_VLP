@@ -1,0 +1,4 @@
+4144 fixes, 1036 locations, 1036 vertical / 3108 tilted
+target zone only: 3096 fixes, 774 locations
+ExtraTrees: median 9.92 ms, p95 12.35 ms per fix
+NeuralNet: median 0.09 ms, p95 0.19 ms per fix

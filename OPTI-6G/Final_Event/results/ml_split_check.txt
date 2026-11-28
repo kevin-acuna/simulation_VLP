@@ -1,0 +1,15 @@
+4144 fixes, 1036 locations, 1036 vertical / 3108 tilted
+target zone only: 3096 fixes, 774 locations
+NLS              (no training)            zone vertical P90  6.25  tilt P90  6.91
+hybrid ET        location (5-fold)        zone vertical med  0.75 P90  1.79  tilt P90  2.53
+hybrid NN        location (5-fold)        zone vertical med  1.07 P90  2.20  tilt P90  3.21
+fingerprint NN   location (5-fold)        zone vertical med  2.19 P90  4.43  tilt P90  7.17
+hybrid ET        xy column (5-fold)       zone vertical med  1.54 P90  3.13  tilt P90  3.73
+hybrid NN        xy column (5-fold)       zone vertical med  1.69 P90  3.30  tilt P90  3.89
+fingerprint NN   xy column (5-fold)       zone vertical med  3.40 P90  6.79  tilt P90  8.97
+hybrid ET        0.6 m blocks (5-fold)    zone vertical med  2.15 P90  4.35  tilt P90  5.05
+hybrid NN        0.6 m blocks (5-fold)    zone vertical med  2.53 P90  4.93  tilt P90  5.35
+fingerprint NN   0.6 m blocks (5-fold)    zone vertical med  6.83 P90 20.41  tilt P90 22.06
+hybrid ET        leave-one-session-out    zone vertical med  1.63 P90  3.06  tilt P90  3.74
+hybrid NN        leave-one-session-out    zone vertical med  1.88 P90  3.32  tilt P90  3.92
+fingerprint NN   leave-one-session-out    zone vertical med  3.30 P90  8.33  tilt P90 10.45

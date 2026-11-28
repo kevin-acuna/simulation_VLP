@@ -1,0 +1,21 @@
+5-fold CV grouped by location (no location shared between training and test); 3D errors in cm
+NLS             zone vertical  n=  774  median  3.37  P90  6.26  RMSE  4.40  <=5cm  77.1%
+NLS             zone tilt      n= 2322  median  3.53  P90  6.91  RMSE  5.58  <=5cm  73.7%
+NLS             all vertical   n=  774  median  3.37  P90  6.26  RMSE  4.40  <=5cm  77.1%
+NLS             all tilt       n= 2322  median  3.53  P90  6.91  RMSE  5.58  <=5cm  73.7%
+fingerprint_ET  zone vertical  n=  774  median  4.06  P90 11.73  RMSE  7.38  <=5cm  56.8%
+fingerprint_ET  zone tilt      n= 2322  median  6.22  P90 14.25  RMSE  9.38  <=5cm  40.4%
+fingerprint_ET  all vertical   n=  774  median  4.06  P90 11.73  RMSE  7.38  <=5cm  56.8%
+fingerprint_ET  all tilt       n= 2322  median  6.22  P90 14.25  RMSE  9.38  <=5cm  40.4%
+fingerprint_NN  zone vertical  n=  774  median  2.19  P90  4.43  RMSE  3.29  <=5cm  93.3%
+fingerprint_NN  zone tilt      n= 2322  median  3.36  P90  7.18  RMSE  5.63  <=5cm  74.6%
+fingerprint_NN  all vertical   n=  774  median  2.19  P90  4.43  RMSE  3.29  <=5cm  93.3%
+fingerprint_NN  all tilt       n= 2322  median  3.36  P90  7.18  RMSE  5.63  <=5cm  74.6%
+hybrid_ET       zone vertical  n=  774  median  0.75  P90  1.79  RMSE  1.94  <=5cm  99.2%
+hybrid_ET       zone tilt      n= 2322  median  1.03  P90  2.53  RMSE  3.01  <=5cm  97.6%
+hybrid_ET       all vertical   n=  774  median  0.75  P90  1.79  RMSE  1.94  <=5cm  99.2%
+hybrid_ET       all tilt       n= 2322  median  1.03  P90  2.53  RMSE  3.01  <=5cm  97.6%
+hybrid_NN       zone vertical  n=  774  median  1.07  P90  2.20  RMSE  2.18  <=5cm  99.1%
+hybrid_NN       zone tilt      n= 2322  median  1.56  P90  3.21  RMSE  3.14  <=5cm  97.5%
+hybrid_NN       all vertical   n=  774  median  1.07  P90  2.20  RMSE  2.18  <=5cm  99.1%
+hybrid_NN       all tilt       n= 2322  median  1.56  P90  3.21  RMSE  3.14  <=5cm  97.5%
