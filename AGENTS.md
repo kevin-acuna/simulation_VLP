@@ -76,3 +76,24 @@ powers, 26 sessions (20261118_110343 is empty).
   slide (OPTI-6G YouTube video -m0vmUtaj6s = Photos_Videos/OPTI-6G*.mp4, 2D bench) and "3D Localisation in Simulation"
   after "Broadcast Mode for Several UEs" (Photos_Videos/Simulation_SingleAP.mp4, compressed to 3.3 MB with
   CAMBRIDGE/PPTs/final_meeting/compress_video.ps1); copies in Final_Event/media/. Title + footers only, no extra text.
+
+## OPTI-6G D4.3 deliverable (`OPTI-6G/OPTI-6G - D4-3 - v1-0.docx`, 2026-12-02)
+Kevin writes Sections 5.2 and 5.3 (Bastien: 5.1 and 5.4, do not touch without OK). Sources: D4.2 Sec. 3
+(`OPTI-6G/Material/OPTI-6G - D4-2 - v0-1.docx`), TCOM paper (`TCOM/Final_submission/IEEE_TCOM_FINAL/main.tex`),
+broadcast paper draft (`F_broadcast_Konly/paper/main.tex`), figures of ArchWG_Presentation/ and Final_Event/ (zone-only
+numbers as in the Final Event deck). Pipeline (from `OPTI-6G/D4-3/`, input = Bastien's version in `_backup/`):
+`py -3.14 scripts/write_sections.py <in.docx> <out.docx>` (replaces the yellow instruction paragraphs; maths as
+UnicodeMath placeholders between U+27E6/U+27E7), `powershell -File scripts/build_math.ps1 -DocxPath <out.docx>`
+(Word COM OMaths.BuildUp), `py -3.14 scripts/fix_bold.py <out.docx>` (BuildUp drops math bold: bold vectors travel as
+private-use characters and get m:sty=b / hat accents back), then build_math.ps1 again with `-PdfPath` to check.
+UnicodeMath pitfalls: a private-use char cannot be a fraction numerator or sit inside a ┬ limit with ‖ ‖ (use
+`(𝐝)/d`, `min┬(𝐯∈𝕊^2)`); parenthesise fraction parts; `#(5.n)` numbers display equations.
+User choices (2026-12-02): say "K = 9 orientations recorded" (never the 12 recorded ones), no "outside the target
+zone" paragraph, no leave-one-session-out results (keep it simple). write_sections.py also updates the numbers of
+Bastien's Table X1 (KPI assessment, 5.4) inside the runs, with the user's OK. Backups of each version in D4-3/_backup/.
+Conventions (user, 2026-12-02): yellow highlight, as Bastien does, on citation keys inside [..], figure/table
+numbers (X..) and cross-references to D4.3 sections/equations (HIGHLIGHT regex in write_sections.py); placeholders
+numbered in document order (ours Figures X2-X12 / Tables X1-X2, Bastien's KPI table -> X3, integration figure -> X13);
+wording as in Bastien's text ("cooperative/broadcast operation", "MLP"). The user's hand edit of 11:31 (highlight
+removed from two notes of 5.1.2) is re-applied by the script. Before regenerating, compare the deck with the last
+output: if the user edited it, back it up and port the edit into the script.
