@@ -72,3 +72,7 @@ powers, 26 sessions (20261118_110343 is empty).
   as results/*_alldata.*); then `py -3.14 update_final_event_zone.py` (run once on the deck of update_final_event_deck.py;
   it also writes the new numbers in Bastien's Accuracy and Coverage, Additional Latency, KPI summary and Main
   Achievements slides, with the user's OK). Backups in Final_Event/_backup/.
+- Videos (2026-11-29): `py -3.14 add_videos.py` (run once) adds "Experimental Demonstration" after the 2D experimental
+  slide (OPTI-6G YouTube video -m0vmUtaj6s = Photos_Videos/OPTI-6G*.mp4, 2D bench) and "3D Localisation in Simulation"
+  after "Broadcast Mode for Several UEs" (Photos_Videos/Simulation_SingleAP.mp4, compressed to 3.3 MB with
+  CAMBRIDGE/PPTs/final_meeting/compress_video.ps1); copies in Final_Event/media/. Title + footers only, no extra text.
