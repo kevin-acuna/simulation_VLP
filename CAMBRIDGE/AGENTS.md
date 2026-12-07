@@ -440,6 +440,22 @@ called from outside the script).
   Leave-one-orientation-out link prediction (%TEMP%/isac_report/loo_link_prediction.py): NLS on K-1 orientations,
   predicted SNR = 20log10(RSS) + offset of the visited orientations -> RMSE 0.31 dB (max 0.76, n=14), same with
   CSI or pilot; baselines mean-of-visited 1.95 dB, nearest angle 2.09 dB; no-frame pose predicted 13.7 dB (link down).
+- isac_colab prepared as its own GitHub repo (2026-12-07): README.md = full documentation incl. every column (COLUMNS.md
+  removed); data/ versioned (79 MB, files < 2 MB), data/awg_backups/ ignored (~360 MB each); root .gitignore ignores
+  CAMBRIDGE/isac_colab/data/ for the parent repo. devices.toml active = LAB LAPTOP (scope USB MY63420113 from the ICS
+  config.py, gantry on the built-in Ethernet port 192.168.3.10/24); Kevin's laptop values commented (scope MY64080105,
+  USB-Ethernet adapter). hardware/gantry.network_route() + 01 print which local address reaches the gantry. 54 tests.
+  2026-12-07: pushed to github.com/kevin-acuna/isac_colab (parent: gitlink + .gitmodules entry, needed for the VS Code
+  'S' badge). The 9 empty / no-signal sessions of 27/11 deleted; the TIM-calibration PDF moved out of the repo to
+  CAMBRIDGE/analysis/ISAC_single_LED/ (+ amp_analysis.py, bitload.py; the PDF build scripts were lost with %TEMP%,
+  same computations in PPTs/colab_single_isac/make_assets.py). README rewritten (quick start, collapsible columns).
+- Tx amplifier test 2026-11-27 (session isac_20261127-162144, SHF S126A 29 dB, P1dB 25 dBm, then ~10 dB attenuator;
+  scope MY64080105): AWG 1 Vpp (+4 dBm) overdrives the amp -> tone only +11.7 dB (not +19), H2/H3 -20/-17 dBc (no amp
+  -50 dBc), OFDM/tone ratio 1.75 (linear 1.00), EVM fixed 22 % (SNR 13 dB), BER 0.09 at every pose and PD gain, although
+  the noise-limited in-band SNR rose to 33-44 dB. Noise is fixed in volts at the PD output (does not follow the PD gain).
+  Positioning: pilot SNR 69-74 -> 79-85 dB, noise-only precision 1.2-1.7 -> 0.4-0.5 mm; errors set by the stage
+  reference: best MTRS offset 72-75 deg on 23/11 (all 4-of-5 subsets) vs 66.5-67.3 on 27/11. Scripts in %TEMP%/isac_report
+  (now in CAMBRIDGE/analysis/ISAC_single_LED). Fix: attenuator BEFORE the amp or AWG <= ~0.3 Vpp, drive sweep, keep PD gain 20 dB.
 - Meeting deck for Rizwana (2026-11-27, `PPTs/colab_single_isac/`, 6 slides, English, ICS terms ToneRMS / AveragedBER /
   CombinedCriteriaMet / PositionEstimateComputed): `../../isac_colab/.venv/Scripts/python.exe make_assets.py` -> assets/*.png,
   numbers.json, ISAC_scan_summary_2026-11-23.xlsx (ICS summary.csv columns + new Goodput_Mbps, PositionError_cm from

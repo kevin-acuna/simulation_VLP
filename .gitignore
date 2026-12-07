@@ -26,3 +26,5 @@ CAMBRIDGE/analysis/**/*.out
 ~$*
 *.asv
 CAMBRIDGE/photos_videos/
+# isac_colab has its own repository, which versions its data/: do not duplicate the sessions here
+CAMBRIDGE/isac_colab/data/
