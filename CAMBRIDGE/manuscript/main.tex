@@ -9,7 +9,7 @@
 \usepackage{algpseudocode}
 \usepackage{xcolor}
 \usepackage[normalem]{ulem}
-\usepackage[hidelinks]{hyperref}
+\usepackage[colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue]{hyperref}
 \graphicspath{{figures/}}
 \newcommand{\vect}[1]{\mathbf{#1}}
 \newcommand{\trans}{^{\mathsf T}}
@@ -33,7 +33,19 @@
 \begin{document}
 \bstctlcite{IEEEexample:BSTcontrol}
 \title{3-D Visible Light Positioning With a Single LED and a Single Reorientable Photodiode: Bounds, Calibration, and Experimental Validation}
-\author{Author names and affiliations to be confirmed}
+\author{Kevin Acuna-Condori, \IEEEmembership{Graduate Student Member, IEEE}, Bastien Béchadergue, \IEEEmembership{Member, IEEE}, Hongyu Guan, Luc Chassagne, and Iman Tavakkolnia, \IEEEmembership{Senior Member, IEEE}
+\thanks{Manuscript received MM DD, 2026.
+This work was supported in part by the French National Research Agency (ANR) through the Project SAFELiFi under Grant ANR-21-CE25-0001-01, in part by the European Union's Smart Networks and Services Joint Undertaking (SNS JU) under Grant Agreement 101139292, and in part by the U.K. Engineering and Physical Sciences Research Council (EPSRC) through the Platform for Driving Ultimate Connectivity (TITAN) under Grant EP/X04047X/1 and Grant EP/Y037243/1. (\textit{Corresponding author: Kevin Acuna-Condori.})
+}
+\thanks{
+K. Acuna-Condori, B. Béchadergue, H. Guan, and L. Chassagne are with Université Paris-Saclay, UVSQ, LISV, 78140 Vélizy-Villacoublay, France (e-mail: kevin-jose.acuna-condori@uvsq.fr). K. Acuna-Condori was a Visiting Graduate Student with the LiFi Research and Development Centre, Electrical Engineering Division, University of Cambridge, Cambridge, U.K., when this work was carried out.
+}
+\thanks{
+I. Tavakkolnia is with the LiFi Research and Development Centre, Electrical Engineering Division, University of Cambridge, Cambridge, U.K.
+}
+}
+
+
 \markboth{IEEE Transactions on Instrumentation and Measurement}{Single-LED, Single-PD 3-D Positioning With a Reorientable Receiver}
 \maketitle
 \begin{abstract}
@@ -83,4 +95,32 @@ Cram\'er--Rao bound, photodiode, received signal strength (RSS), single LED, vis
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}
+
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{Biographies/KevinAcuna.jpg}}]{Kevin Acuna-Condori}
+(Graduate Student Member, IEEE) received the B.S. degree in electronical engineering from Universidad Nacional Mayor de San Marcos, Lima, Peru, in 2015, and the M.S. degree in mechatronics engineering from Pontifical Catholic University of Peru, Lima, Peru, in 2017. 
+From 2018 to 2023, he led research activities at Cirsys, a company developing social robots and artificial intelligence for environmental applications.
+Since 2024, he has been pursuing the Ph.D. degree at Université Paris-Saclay, Gif-sur-Yvette, France, with a focus on 3D visible light positioning.
+In 2026, he was a Visiting Graduate Student with the LiFi Research and Development Centre, University of Cambridge, Cambridge, U.K.
+His research interests include optical wireless positioning, machine learning, optical beam steering, and visible light communications.
+\end{IEEEbiography}
+
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{Biographies/BastienBechadergue.jpg}}]{Bastien Béchadergue}
+(Member, IEEE) received the aeronautical engineering degree from ISAE-Supaero, Toulouse, France, the M.S. degree in communication and signal processing from Imperial College London, London, U.K., in 2014, and the Ph.D. degree in signal and image processing from UVSQ, Université Paris-Saclay, Gif-sur-Yvette, France, in 2017, for his work on visible light communication and sensing for automotive applications. From 2017 to 2020, he was in charge of the research activities at Oledcomm, one of the leading companies in the development of optical wireless communication products. Since 2020, he has been an Associate Professor with UVSQ, Université Paris-Saclay, where his research focuses on optical wireless communication and sensing.
+\end{IEEEbiography}
+
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{Biographies/HongyuGuan.jpg}}]{Hongyu Guan}
+received the B.S. degree in electrical engineering from ENSEIRB, Talence, France, in 2007, and the Ph.D. degree in computer science from the University of Bordeaux I, Bordeaux, France, in 2012, for his work on embedded systems for home automation. He is currently a Research Associate and the Chief Project Engineer with the LISV laboratory, Versailles Saint-Quentin-en-Yvelines University, University of Paris-Saclay, Gif-sur-Yvette, France. His research interests include visible light communications, communication protocol, ubiquitous, data fusion, sensors, and nanometrology.
+\end{IEEEbiography}
+
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{Biographies/LucChassagne.jpg}}]{Luc Chassagne}
+received the B.S. degree in electrical engineering from Supelec, Gif-sur-Yvette, France, in 1994, and the Ph.D. degree in optoelectronics from the University of Paris XI, Orsay, France, in 2000, for his work in the field of atomic frequency standard metrology. He is currently a Professor with the LISV laboratory, University of Versailles, University Paris-Saclay, France. His research interests include nanometrology, sensors, and visible light communications.
+\end{IEEEbiography}
+
+
+% PHOTO PENDING: replace the box by \includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{Biographies/ImanTavakkolnia.jpg}
+\begin{IEEEbiography}[{\fbox{\parbox[c][\dimexpr1.25in-2\fboxsep-2\fboxrule\relax][c]{\dimexpr1in-2\fboxsep-2\fboxrule\relax}{\centering\footnotesize Photo}}}]{Iman Tavakkolnia}
+(Senior Member, IEEE) received the Ph.D. degree from The University of Edinburgh, Edinburgh, U.K., in 2018. He was a Research Associate with The University of Edinburgh until 2020, and then with the University of Strathclyde, Glasgow, U.K., until 2021, before being appointed as a Strathclyde Chancellor's Fellow (Lecturer) until 2024. He is currently an Assistant Professor with the Electrical Engineering Division, University of Cambridge, Cambridge, U.K. He is a co-investigator on two EPSRC Future Communication Hubs in the U.K. (TITAN EP/X04047X/1 and HASC EP/X040569/1). He is an Editor of the \textsc{IEEE Transactions on Communications} and an Associate Editor of the \textsc{IEEE Communications Letters}. His research interests include satellite optical communication, advanced materials, signal processing, and optical wireless communications.
+\end{IEEEbiography}
+
+
 \end{document}
