@@ -126,6 +126,12 @@
   frequency-offset explanation needed. Figure from part_window_cal (do NOT rerun part_window_fig, it redraws the
   fixed-A numbers).
 
+- 2026-12-08: co-author review reviewers/main_BB.pdf (Bastien, 59 annotations; yellow = simple, red = decisions) applied
+  with tracked changes (dd/\del). Not applied: 'Square' kept capitalized (name used by Bastiaens 2020: 'Square (SQ)'),
+  optional figure for III-D, and the proposed move of IV-A to III / IV-B,C to V (forward refs in II-IV reduced instead;
+  decision left to the author). D3 range corrected to X,Y in [0.1, 1.3] m (data: 0.12-1.30 m). PDA100A2 at 20 dB:
+  1.5e4 V/A, 800 kHz bandwidth (Thorlabs manual). Table IV now has a Max column.
+
 ## Processing time (user, 2026-10-29) - VI-L "Acquisition and Processing Time", Table VI (tab:proc)
 - MATLAB part 'proc' (~25 s): amplitude from a raw D2 record (codes -> volts -> projection at the tone, or full
   FFT; 100 and 10 ms; all threads / 1 thread, timeit) and pd_fit_estimate NLS / GLS / WLS per D2 site (K 10 and 5,

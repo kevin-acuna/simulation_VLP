@@ -12,7 +12,9 @@ The amplitude can also be removed before the fit. With $j$ the strongest orienta
  {\hat{\vect u}=\arg\min_{\vect u\in\mathbb S^2}\ \left(\vect z-\bar{\vect z}(\vect u)\right)\trans\vect C_z^{-1}\left(\vect z-\bar{\vect z}(\vect u)\right),}
  \label{eq:ratio-fit}
 \end{equation}
-where $\bar z_i(\vect u)=R(\vect n_i\trans\vect u)/R(\vect n_j\trans\vect u)$ is the model of the ratios and $\vect C_z$ their first-order covariance. Generalized least squares (GLS) uses the full $\vect C_z$, whose off-diagonal terms come from the shared reference $y_j$, and weighted least squares (WLS) only its diagonal. The amplitude then follows from the closed form above. How~\eqref{eq:ratio-fit} is solved depends on the response. For a cosine-power response, which includes the Lambertian receiver ($m_R=1$), the $m_R$th roots of the ratios give constraints that are linear in $\vect u$, and the GLS and WLS directions are eigenvectors, as derived in~\cite{Acuna2026} for a reoriented transmitter. The SQ response admits no such linearization, and \eqref{eq:ratio-fit} is minimized on the sphere like~\eqref{eq:nls}. Appendix~\ref{app:estimators} derives the three estimators for both kinds of response, with $\vect C_z$ and the Jacobians of the fits, and summarizes them in Algorithm~\ref{alg:estimator}. All of them accept any set of known normals: they require neither a cone nor uniformly spaced or exactly commanded orientations, and they use the normals actually measured.
+where $\bar z_i(\vect u)=R(\vect n_i\trans\vect u)/R(\vect n_j\trans\vect u)$ is the model of the ratios and $\vect C_z$ their first-order covariance.
+
+Generalized least squares (GLS) uses the full $\vect C_z$, whose off-diagonal terms come from the shared reference $y_j$, and weighted least squares (WLS) only its diagonal. The amplitude then follows from the closed form above. How~\eqref{eq:ratio-fit} is solved depends on the response. For a cosine-power response, which includes the \del{Lambertian receiver}\add{cosine response} ($m_R=1$), the \del{$m_R$th}\add{$m_R$-th} roots of the ratios give constraints that are linear in $\vect u$, and the GLS and WLS directions are eigenvectors, as derived in~\cite{Acuna2026} for a reoriented transmitter. The SQ response admits no such linearization, and \eqref{eq:ratio-fit} is minimized on the sphere like~\eqref{eq:nls}. Appendix~\ref{app:estimators} derives the three estimators for both kinds of response, with $\vect C_z$ and the Jacobians of the fits, and summarizes them in Algorithm~\ref{alg:estimator}. All of them accept any set of known normals: they require neither a cone nor uniformly spaced or exactly commanded orientations, and they use the normals actually measured.
 
 The distance then follows in closed form from the amplitude:
 \begin{equation}
@@ -28,7 +30,7 @@ The range inherits the errors of the direction through the LED pattern. Differen
  \frac{\partial\ln d}{\partial\phi}=-\frac{m}{2}\tan\phi,
  \label{eq:range-sensitivity}
 \end{equation}
-so that, with $m\approx6$ and $\phi=25^\circ$, a direction error of $1^\circ$ changes the distance by 2.4\,\%, about 4~cm at 1.8~m. Likewise, a mismatch between the calibrated and true values of $A$ or of the pattern scales the distance by $\sqrt{\hat A\cos^{\hat m}\phi/(A\cos^{m}\phi)}$, a bias that a longer record does not remove. These two mechanisms, rather than the measurement noise, will turn out to limit the accuracy (Section~\ref{subsec:res-bound}).
+so that, with $m\approx6$ and $\phi=25^\circ$, a direction error of $1^\circ$ changes the distance by 2.4\,\%, about 4~cm at 1.8~m. Likewise, a mismatch between the calibrated and true values of $A$ or of the pattern scales the distance by $\sqrt{\hat A\cos^{\hat m}\phi/(A\cos^{m}\phi)}$, a bias that a longer record does not remove. These two mechanisms, rather than the measurement noise, will turn out to limit the accuracy\del{ (Section~\mbox{\ref{subsec:res-bound}})}.
 
 \subsection{Profile-Consistency Test}
 \label{subsec:shape}
@@ -38,7 +40,7 @@ At a known position, the ratios $q_i=y_i/R(\vect n_i\trans\vect u)$ must all equ
  \bar q=\frac1K\sum_{i=1}^{K}q_i,
  \label{eq:shape}
 \end{equation}
-pooled over several positions as an RMS value, tests the angular part of the model independently of $A$, $m$ and the LED pattern, which are common to the $K$ orientations. It is used here, at known positions, to compare candidate receiver responses and to calibrate the azimuth reference of the receiver (Section~\ref{subsec:hardware}), by minimizing $\rho$.
+pooled over several positions as an RMS value, tests the angular part of the model independently of $A$, $m$ and the LED pattern, which are common to the $K$ orientations. It is used here, at known positions, to compare candidate receiver responses and to calibrate the azimuth reference of the receiver\add{, such as the zero of a rotation stage}\del{ (Section~\mbox{\ref{subsec:hardware}})}, by minimizing $\rho$.
 
 \subsection{LED Calibration From a Flat Scan}
 \label{subsec:led-calibration}
@@ -47,6 +49,6 @@ When the LED points down and the PD, facing up, scans a horizontal plane at a ve
  \ln\frac{y\,d^2}{R(\phi)}=\ln A+m\ln\cos\phi.
  \label{eq:led-calibration}
 \end{equation}
-Given the LED position, $A$ and $m$ follow from linear least squares over the scan points (joint estimate), or from the point closest to the LED axis for $A$ and least squares for $m$ (staged estimate). The horizontal position of the LED is found by minimizing the residual of the joint fit. Its height, however, is not identifiable from a single plane: a higher LED is seen at smaller angles and longer distances, and larger values of $A$ and $m$ reproduce almost the same map. It must be measured, or calibrated with a second plane.
+\add{The scan thus measures the pattern of the LED multiplied by the response of the PD at the same angle, and dividing by $R(\phi)$ isolates the pattern to the extent that the response is known.} Given the LED position, $A$ and $m$ follow from linear least squares over the scan points (joint estimate), or from the point closest to the LED axis for $A$ and least squares for $m$ (staged estimate). The horizontal position of the LED is found by minimizing the residual of the joint fit. Its height, however, is not identifiable from a single plane: a higher LED is seen at smaller angles and longer distances, and larger values of $A$ and $m$ reproduce almost the same map. It must be measured, or calibrated with a second plane.
 
 Because~\eqref{eq:led-calibration} is linear, the number and placement of calibration points can be studied exactly on measured data (Section~\ref{subsec:res-budget}). Points close to the LED axis determine $A$ well but carry little information on $m$. The calibration points must therefore extend away from the axis.

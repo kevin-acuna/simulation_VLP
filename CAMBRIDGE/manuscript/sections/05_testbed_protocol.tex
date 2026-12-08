@@ -2,12 +2,12 @@
 \label{subsec:hardware}
 Fig.~\ref{fig:testbed} shows the testbed. The transmitter is a ceiling-mounted LUCICUP LED, 3.0~m above the floor and facing down. A Keysight E36313A power supply biases it at 16~V and 0.65~A, which provides the illumination. The intensity modulation is a 500~kHz sinusoidal tone of 2~V peak-to-peak, produced by the waveform generator built into the Keysight MSO-X 4154A oscilloscope that also records the receiver output, and superimposed on the bias through a Mini-Circuits Z3BT-2R15G+ bias tee. Three other LEDs of the same type, on the same ceiling and modulated at 300, 700 and 900~kHz, are used only for a complementary validation: their tones, separated in frequency from that of the positioning LED, are recorded with it, so that the evaluation can be repeated with each of them as an independent single-LED system (Section~\ref{subsec:res-leds}). Unless stated otherwise, all results use only the 500~kHz LED.
 
-The receiver is a Thorlabs PDA100A2 amplified silicon photodetector (active area 75.4~mm$^2$, gain set to 20~dB), connected to the same oscilloscope. It is reoriented by a Thorlabs MTRS motorized stage, whose rotation axis is vertical. The tilt axis of the stage is kept at zero, and the inclination of the PD is provided by a \mbox{3-D} printed adapter with $\theta=15^\circ$ (Section~\ref{subsec:design}), as shown in Fig.~\ref{fig:receiver}. At stage angle $\alpha_i$, the normal of the PD is:
+The receiver is a Thorlabs PDA100A2 amplified silicon photodetector (active area 75.4~mm$^2$, gain set to 20~dB\add{, for a bandwidth of 800~kHz that contains the 500~kHz tone}), connected to the same oscilloscope. It is reoriented by a Thorlabs MTRS motorized stage, whose rotation axis is vertical. The tilt axis of the stage is kept at zero, and the inclination of the PD is provided by a \mbox{3-D} printed adapter with $\theta=15^\circ$ (Section~\ref{subsec:design}\add{; Section~\ref{subsec:res-bound} verifies these rules for this testbed}), as shown in Fig.~\ref{fig:receiver}. At stage angle $\alpha_i$, the normal of the PD is:
 \begin{equation}
  \vect n_i=\left[\sin\theta\sin(\alpha_i-\alpha_0),\ \sin\theta\cos(\alpha_i-\alpha_0),\ \cos\theta\right]\trans,
  \label{eq:normal}
 \end{equation}
-where $\alpha_0$, the stage zero, is the stage angle at which the PD tilts toward $+Y$. It must be known for the normals to be expressed in the frame of the room. Its nominal value, $65^\circ$ on the scale of the stage (Fig.~\ref{fig:receiver}(b)), was obtained by aligning the PD with the $Y$ axis, and the residual misalignment was calibrated once at known positions (Section~\ref{subsec:protocol}). The stage turns at $1.5^\circ$/s. At each position, the stage visits $K$ angles $\alpha_i$ spaced by $360^\circ/K$ over a full turn, and the encoder readings are used in the estimator. This uniform cone is a convenience of the testbed, not a requirement of the method (Section~\ref{subsec:res-K}). Likewise, the stage reports its own orientation here, whereas in a deployment the normals would be given by an IMU of the receiver. The stage and PD are carried by an igus DLE-RG-0012-BLDC three-axis Cartesian gantry, which positions the receiver along $X$, $Y$ and $Z$ over a working volume of $1.4\times1.4\times0.7$~m and provides the ground truth.
+where $\alpha_0$, the stage zero, is the stage angle at which the PD tilts toward $+Y$. It must be known for the normals to be expressed in the frame of the room. Its nominal value, $65^\circ$ on the scale of the stage (Fig.~\ref{fig:receiver}(b)), was obtained by aligning the PD with the $Y$ axis, and the residual misalignment was calibrated once at known positions (Section~\ref{subsec:protocol}). The stage turns at $1.5^\circ$/s. At each position, the stage visits $K$ angles $\alpha_i$ spaced by $360^\circ/K$ over a full turn, and the encoder readings are used in the estimator. This uniform cone is a convenience of the testbed, not a requirement of the method (Section~\ref{subsec:res-K}). Likewise, the stage reports its own orientation here, whereas in a deployment\add{,} the normals would be given by an IMU of the receiver. The stage and PD are carried by an igus DLE-RG-0012-BLDC three-axis Cartesian gantry, which positions the receiver along $X$, $Y$ and $Z$ over a working volume of \del{$1.4\times1.4\times0.7$~m}\add{$1.4~\mathrm m\times1.4~\mathrm m\times0.7$~m} and provides the ground truth.
 
 At every orientation, after a settling time of 1~s, the oscilloscope records 100~ms of the PD output at 10~MSa/s ($N=10^6$ samples). The RSS of each LED is the projection~\eqref{eq:lockin} at its nominal frequency. The raw record of every measurement is kept, which allows shorter windows to be evaluated afterward (Section~\ref{subsec:res-window}). 
 
@@ -35,13 +35,13 @@ Positions are expressed in the gantry axes $X$ and $Y$ and in the height $Z$ abo
 Three datasets were acquired with the same instrumentation (Table~\ref{tab:datasets}).
 
 \subsubsection{Calibration and environment (D1)}
-The PD, on a $0^\circ$ adapter and facing up ($K=1$), scanned a $141\times141$ grid with 10~mm spacing over the whole $1.4\times1.4$~m area, at a PD height of 1.135~m, i.e., $h=1.865$~m below the LED plane. The 19\,881 records contain the tones of all four LEDs and serve two purposes: they characterize the radiation patterns of the LEDs, and they calibrate the LED model through~\eqref{eq:led-calibration} (Section~\ref{subsec:protocol}).
+The PD, on a $0^\circ$ adapter and facing up ($K=1$), scanned a $141\times141$ grid with 10~mm spacing over the whole $1.4\times1.4$~m area, at a PD height of 1.135~m, i.e., $h=1.865$~m below the LED plane. The 19\,881 records contain the tones of all four LEDs and serve two purposes: they characterize the radiation patterns of the LEDs\add{, seen through the response of the PD at the same angle,} and they calibrate the LED model through~\eqref{eq:led-calibration} (Section~\ref{subsec:protocol}).
 
 \subsubsection{Regular grid (D2)}
 With the $15^\circ$ adapter, the receiver visited a $5\times5$ horizontal grid ($X,Y$ from 0.1 to 1.3~m, step 0.3~m) at five heights ($Z=0.955$, 1.015, 1.075, 1.135 and 1.315~m), i.e., 125 positions, with $K=10$ orientations each. 
 
 \subsubsection{Blind random test (D3)}
-A real-time demonstrator, running the same estimation code, drew random positions uniformly in $X,Y\in[0,1.4]$~m and $Z\in[0.955,1.315]$~m and estimated each one live with $K=5$, using the parameters of Table~\ref{tab:parameters} fixed beforehand. The test contains 131 positions acquired in two sessions.
+A real-time demonstrator, running the same estimation code, drew random positions uniformly in $X,Y\in\del{[0,1.4]}\add{[0.1,1.3]}$~m and $Z\in[0.955,1.315]$~m and estimated each one live with $K=5$, using the parameters of Table~\ref{tab:parameters} fixed beforehand. The test contains 131 positions acquired in two sessions.
 
 \begin{table}[!t]
  \centering
@@ -76,7 +76,7 @@ Fig.~\ref{fig:spectrum} shows the spectrum of a 100-ms record of D2: the four to
  \label{fig:spectrum}
 \end{figure}
 
-Fig.~\ref{fig:maps} shows the flat-PD maps of D1 for the four LEDs. Each LED has a single smooth lobe, and the joint fit of~\eqref{eq:led-calibration} locates the center of its pattern ($+$). Beyond an irradiance angle of about $20^\circ$, the pattern of the 500~kHz LED follows a single cosine power of order close to 6, up to the limit of the scan at $38^\circ$. Closer to the axis, the measured product $R(\phi)\cos^m\phi$ lies up to 4\,\% below the calibrated model. The data constrain only this product, so the deviation may originate in the LED optics, in the response of the PD near normal incidence, or in a slight tilt of the LED.
+Fig.~\ref{fig:maps} shows the flat-PD maps of D1 for the four LEDs. Each LED has a single smooth lobe, and the joint fit of~\eqref{eq:led-calibration} locates the center of its pattern ($+$). Beyond an irradiance angle of about $20^\circ$, the \del{pattern of the 500~kHz LED}\add{map of the 500~kHz LED, divided by the response $R(\phi)$ of the PD,} follows a single cosine power of order close to 6, up to the limit of the scan at $38^\circ$. Closer to the axis, the measured product $R(\phi)\cos^m\phi$ lies up to 4\,\% below the calibrated model. The data constrain only this product, so the deviation may originate in the LED optics, in the response of the PD near normal incidence, or in a slight tilt of the LED.
 
 \begin{figure*}[!t]
  \centering
@@ -98,8 +98,8 @@ Table~\ref{tab:parameters} lists the parameters of the model, their values and h
  Parameter & Value & Origin\\
  \midrule
  LED height & 3.000~m & Measured\\
- LED $(x,y)$ & (281, 905)~mm & Joint fit of~\eqref{eq:led-calibration}, D1\\
- Gain $A$ & 0.0627~V\,m$^2$ & Staged fit of~\eqref{eq:led-calibration}, D1\\
+ LED \del{$(x,y)$}\add{$(t_x,t_y)$} & (281, 905)~mm & Joint fit of~\eqref{eq:led-calibration}, D1\\
+ Gain $A$ & 0.0627~\del{V\,m$^2$}\add{V$\cdot$m$^2$} & Staged fit of~\eqref{eq:led-calibration}, D1\\
  Lambertian order $m$ & 6.09 & Staged fit of~\eqref{eq:led-calibration}, D1\\
  PD height & $0.955~\mathrm m+z_{\mathrm g}$ & Measured, CAD\\
  Adapter tilt $\theta$ & $15^\circ$ & Design\\
