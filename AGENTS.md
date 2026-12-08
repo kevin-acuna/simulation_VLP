@@ -97,3 +97,23 @@ numbered in document order (ours Figures X2-X12 / Tables X1-X2, Bastien's KPI ta
 wording as in Bastien's text ("cooperative/broadcast operation", "MLP"). The user's hand edit of 11:31 (highlight
 removed from two notes of 5.1.2) is re-applied by the script. Before regenerating, compare the deck with the last
 output: if the user edited it, back it up and port the edit into the script.
+
+## Summary slides for L. Chassagne (`Luc_slides/`, 2026-12-08)
+2 slides in FRENCH and in ENGLISH (two .pptx, same layout; texts in CONTENT of build_slides.py), white background,
+Arial, 16:9, to be merged by Luc into a lab deck.
+RESULTS-ORIENTED (user feedback): photo with native labels | 3D error map with colour bar | CDF, then only two one-line
+bullets; NO footer, NO reference/publication line, NO speaker notes, no captions (Luc knows the context).
+No OPTI-6G target (red 5 cm line in the CDF, "below the target" in the bullet) on either version (user).
+Slide 1 = beam-steered LED + single PD, UVSQ-LISV zone-only numbers as in the Final Event deck (NLS median 3.4 / P90
+6.3 cm; hybrid Extra-Trees P90 1.8 cm); slide 2 = dual architecture at Cambridge (TIM manuscript: 3.66 / 4.10 cm,
+9-point calibration, 10 ms per orientation). French typography (nbsp before : ; %, numbers + units, non-breaking
+hyphen in OPTI-6G) is applied by `typo()` in build_slides.py (English: only numbers + units); decimal commas in the
+French figures. Assets have a _fr / _en suffix (photos are shared).
+1. `../CAMBRIDGE/database_acquisition/.venv/Scripts/python.exe make_figures.py` (matplotlib) -> `assets/cdf_*_{fr,en}.png`
+   (OPTI-6G/Final_Event/results/ml_predictions.csv, CAMBRIDGE/manuscript/figures/random_results.mat) + photo crops
+   (aspect 0.5; the raw Cambridge photo is extracted from fig3_testbed_annotated.svg).
+2. `matlab -batch "make_3d_figures"` -> `assets/map3d_lisv_{fr,en}.png` (Final_Event/results/exp3_results.mat, NLS, vertical
+   PD, same drawing as exp3_3D_error_map_zone) and `assets/map3d_cambridge_{fr,en}.png` (D3 live test, true vs estimated);
+   turbo colour scale 0-10 cm on both.
+3. `py -3.14 build_slides.py` -> `2026-12-08 Kevin Acuna-Condori - Principaux resultats.pptx` (FR) and
+   `... - Main results.pptx` (EN); verify with the OPTI-6G `render_pptx.ps1` (-> `_render/<name>/`).
