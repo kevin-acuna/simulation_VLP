@@ -32,7 +32,7 @@ Positions are expressed in the gantry axes $X$ and $Y$ and in the height $Z$ abo
 
 \subsection{Datasets}
 \label{subsec:datasets}
-Three datasets were acquired with the same instrumentation (Table~\ref{tab:datasets}).
+Three datasets were acquired with the same instrumentation (Table~\ref{tab:datasets}). \add{They are publicly available~\cite{AcunaDataset2026}.}
 
 \subsubsection{Calibration and environment (D1)}
 The PD, on a $0^\circ$ adapter and facing up ($K=1$), scanned a $141\times141$ grid with 10~mm spacing over the whole $1.4\times1.4$~m area, at a PD height of 1.135~m, i.e., $h=1.865$~m below the LED plane. The 19\,881 records contain the tones of all four LEDs and serve two purposes: they characterize the radiation patterns of the LEDs\add{, seen through the response of the PD at the same angle,} and they calibrate the LED model through~\eqref{eq:led-calibration} (Section~\ref{subsec:protocol}).
@@ -41,7 +41,7 @@ The PD, on a $0^\circ$ adapter and facing up ($K=1$), scanned a $141\times141$ g
 With the $15^\circ$ adapter, the receiver visited a $5\times5$ horizontal grid ($X,Y$ from 0.1 to 1.3~m, step 0.3~m) at five heights ($Z=0.955$, 1.015, 1.075, 1.135 and 1.315~m), i.e., 125 positions, with $K=10$ orientations each. 
 
 \subsubsection{Blind random test (D3)}
-A real-time demonstrator, running the same estimation code, drew random positions uniformly in $X,Y\in\del{[0,1.4]}\add{[0.1,1.3]}$~m and $Z\in[0.955,1.315]$~m and estimated each one live with $K=5$, using the parameters of Table~\ref{tab:parameters} fixed beforehand. The test contains 131 positions acquired in two sessions.
+A real-time demonstrator, running the same estimation code, drew random positions uniformly in $X,Y\in[0,1.4]$~m and $Z\in[0.955,1.315]$~m and estimated each one live with $K=5$, using the parameters of Table~\ref{tab:parameters} fixed beforehand. The test contains 131 positions acquired in two sessions.
 
 \begin{table}[!t]
  \centering
@@ -67,7 +67,7 @@ A real-time demonstrator, running the same estimation code, drew random position
 \subsection{Characterization and Calibration}
 \label{subsec:protocol}
 \label{subsec:parameters}
-Fig.~\ref{fig:spectrum} shows the spectrum of a 100-ms record of D2: the four tones stand out over the noise floor, and the other visible components, the flicker of the room lights at low frequencies and a few weaker spurious lines, lie away from them. The noise of the RSS, measured as the standard deviation over consecutive 100-ms records at fixed positions, is $\sigma=3.2~\mu$V at 500~kHz. \add{It is set by the receiver electronics rather than by shot noise: the noise floor of the spectrum next to the tone, which also contains the shot noise of the collected light, stays within 8\,\% of its median for 90\,\% of the 1\,250 records of D2, although the RSS varies by a factor of about 20 over their positions and orientations. The same $\sigma$ is therefore used for all orientations.} Over D2, the weakest 500~kHz RSS is 1.07~mV, which corresponds to an SNR of 50~dB.
+Fig.~\ref{fig:spectrum} shows the spectrum of a 100-ms record of D2: the four tones stand out over the noise floor, and the other visible components, the flicker of the room lights at low frequencies and a few weaker spurious lines, lie away from them. The noise of the RSS, measured as the standard deviation over consecutive 100-ms records at fixed positions, is $\sigma=3.2~\mu$V at 500~kHz. \add{It is set by the receiver electronics rather than by shot noise: the noise floor of the spectrum next to the tone, which also contains the shot noise of the collected light, stays within 8\,\% of its median for 90\,\% of the 1\,250 records of D2, although the RSS varies by a factor of about 20 over their positions and orientations. This supports the common $\sigma$ of Section~\ref{subsec:observations}.} Over D2, the weakest 500~kHz RSS is 1.07~mV, which corresponds to an SNR of 50~dB.
 
 \begin{figure}[!t]
  \centering

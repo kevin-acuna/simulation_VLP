@@ -9,7 +9,7 @@ This appendix details the estimators of Section~\ref{subsec:estimator} for an ar
 \end{equation}
 and, since $\partial(\vect n_i\trans\vect u)/\partial\bm\omega\trans=\vect n_i\trans\vect E$, the response changes as $\partial R_i/\partial\bm\omega\trans=\dot R_i\,\vect n_i\trans\vect E$, where $R_i=R(\psi_i)$ and $\dot R_i=\dot R(\psi_i)$, given for SQ in Section~\ref{subsec:fim}.
 
-\emph{NLS.} With $b=\ln\beta$ and $\vect W=\diag(w_1,\ldots,w_K)$, the residual of~\eqref{eq:nls} and its Jacobian with respect to $(\bm\omega,b)$ are:
+\emph{NLS.} With $b=\ln\beta$ and \del{$\vect W=\diag(w_1,\ldots,w_K)$}\add{$\vect W$ as in~\eqref{eq:fim}}, the residual of~\eqref{eq:nls} and its Jacobian with respect to $(\bm\omega,b)$ are:
 \begin{equation}
  \begin{aligned}
   \vect e&=\vect W^{1/2}\left(\beta\vect R-\vect y\right),\\
@@ -21,7 +21,7 @@ with $\vect R$, $\dot{\vect R}$ and $\vect N$ as in~\eqref{eq:rank}.
 
 \emph{Ratio GLS and WLS.} Expanding the ratios $z_i$ of Section~\ref{subsec:estimator}, with $\bar z_i=R_i/R_j$, to first order in the noise gives $z_i\approx\bar z_i+(\epsilon_i-\bar z_i\epsilon_j)/s_j$, so that their covariance, evaluated at the observations, is up to the common factor $y_j^{-2}$:
 \begin{equation}
- {\vect C_z=\diag\!\left(\sigma_i^2\right)_{i\neq j}+\sigma_j^2\,\vect z\vect z\trans},
+ \add{\vect C_z=\sigma^2\left(\vect I_{K-1}+\vect z\vect z\trans\right)},
  \label{eq:ratio-cov}
 \end{equation}
 where the rank-one term comes from the shared reference. WLS replaces $\vect C_z$ by its diagonal. The rows of the Jacobian of the ratios with respect to $\bm\omega$ are:
@@ -35,14 +35,14 @@ For the SQ response, the ratios $(1-a\psi_i^2)/(1-a\psi_j^2)$ cannot be turned i
 
 
 
-\emph{Cosine-power response.} For $R=\cos^{m_R}\psi$, the roots $t_i=z_i^{1/m_R}=\vect n_i\trans\vect u/\vect n_j\trans\vect u$ turn each ratio into a linear constraint, $(\vect n_i-t_i\vect n_j)\trans\vect u=0$. With these constraints stacked as the rows of $\vect B$, GLS and WLS minimize $\vect u\trans\vect B\trans\vect C_t^{-1}\vect B\vect u$ over unit vectors: the solution is the eigenvector of the smallest eigenvalue, with the sign that gives $\vect n_t\trans\vect u<0$. The covariance $\vect C_t$ of the roots follows from~\eqref{eq:ratio-cov} with $y_i$ replaced by $y_i^{1/m_R}$ and $\sigma_i$ by $\sigma_iy_i^{1/m_R-1}/m_R$, and WLS keeps its diagonal. This is the estimator derived in~\cite{Acuna2026} for a reoriented transmitter, with the normals and order of the receiver in place of the steering vectors and Lambertian order of the LED.
+\emph{Cosine-power response.} For $R=\cos^{m_R}\psi$, the roots $t_i=z_i^{1/m_R}=\vect n_i\trans\vect u/\vect n_j\trans\vect u$ turn each ratio into a linear constraint, $(\vect n_i-t_i\vect n_j)\trans\vect u=0$. With these constraints stacked as the rows of $\vect B$, GLS and WLS minimize $\vect u\trans\vect B\trans\vect C_t^{-1}\vect B\vect u$ over unit vectors: the solution is the eigenvector of the smallest eigenvalue, with the sign that gives $\vect n_t\trans\vect u<0$. The covariance $\vect C_t$ of the roots follows from the same expansion\del{ with $y_i$ replaced by $y_i^{1/m_R}$ and $\sigma_i$ by $\sigma_iy_i^{1/m_R-1}/m_R$}\add{, applied to $y_i^{1/m_R}$, whose standard deviation is $\tau_i=\sigma y_i^{1/m_R-1}/m_R$: $\vect C_t=\diag(\tau_i^2)_{i\neq j}+\tau_j^2\,\vect t\vect t\trans$, up to the factor $y_j^{-2/m_R}$}, and WLS keeps its diagonal. This is the estimator derived in~\cite{Acuna2026} for a reoriented transmitter, with the normals and order of the receiver in place of the steering vectors and Lambertian order of the LED.
 
 \begin{algorithm}[!t]
  \caption[Position estimate]{Position Estimate From the $K$ RSS}
  \label{alg:estimator}
  \small
  \begin{algorithmic}[1]
-  \Require RSS $\vect y$; normals $\vect n_i$; response $R$, $\dot R$; weights $w_i$; LED $\vect t$, $\vect n_t$, $A$, $m$; method NLS, GLS or WLS
+  \Require RSS $\vect y$; normals $\vect n_i$; response $R$, $\dot R$; \del{weights $w_i$; }LED $\vect t$, $\vect n_t$, $A$, $m$; method NLS, GLS or WLS
   \Ensure Position $\hat{\vect r}$, direction $\hat{\vect u}$, distance $\hat d$
   \If{GLS or WLS}
    \State $j\gets\arg\max_iy_i$, $z_i\gets y_i/y_j$; $\vect C_z$ from~\eqref{eq:ratio-cov}, diagonal for WLS
@@ -51,7 +51,7 @@ For the SQ response, the ratios $(1-a\psi_i^2)/(1-a\psi_j^2)$ cannot be turned i
    \State Levenberg--Marquardt with~\eqref{eq:nls-jacobian} or~\eqref{eq:ratio-jacobian} and steps~\eqref{eq:sphere-step}
   \EndFor
   \State $\hat{\vect u}\gets$ lowest-cost solution
-  \State $\hat\beta\gets\sum_iw_iy_iR_i/\sum_iw_iR_i^2$
+  \State $\hat\beta\gets\add{\sum_iy_iR_i/\sum_iR_i^2}$
   \State $\hat d$ and $\hat{\vect r}$ from~\eqref{eq:range}
  \end{algorithmic}
 \end{algorithm}

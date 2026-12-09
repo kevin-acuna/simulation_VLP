@@ -3,10 +3,10 @@
 Under~\eqref{eq:observation}, the Fisher information matrix (FIM) of the position is~\cite{Kay1993}:
 \begin{equation}
  \vect I(\vect r)=\vect J\trans\vect W\vect J,\qquad
- {\vect W=\diag\!\left(\frac{1}{\sigma_1^2},\ldots,\frac{1}{\sigma_K^2}\right)},
+ \add{\vect W=\vect I_K/\sigma^2},
  \label{eq:fim}
 \end{equation}
-where the rows of $\vect J\in\R^{K\times3}$ are the gradients $\nabla s_i\trans$, and the position error bound (PEB), \add{i.e., }the Cram\'er--Rao lower bound on the RMS position error of any unbiased estimator, is $\mathrm{PEB}=\sqrt{\operatorname{tr}\vect I^{-1}}$. \del{For a common noise level $\sigma$,}\add{When the noise level $\sigma$ is common to all orientations (Section~\ref{subsec:observations}),} $\vect W=\vect I_K/\sigma^2$, where $\vect I_n$ denotes the $n\times n$ identity matrix. With $\vect P_{\vect u}=\vect I_3-\vect u\vect u\trans$, $\nabla d=-\vect u$ and $\partial\vect u/\partial\vect r=-\vect P_{\vect u}/d$, the separable form~\eqref{eq:separable} gives:
+where the rows of $\vect J\in\R^{K\times3}$ are the gradients $\nabla s_i\trans$, and the position error bound (PEB), \add{i.e., }the Cram\'er--Rao lower bound on the RMS position error of any unbiased estimator, is $\mathrm{PEB}=\sqrt{\operatorname{tr}\vect I^{-1}}$. \del{For a common noise level $\sigma$, $\vect W=\vect I_K/\sigma^2$, where}\add{Here,} $\vect I_n$ denotes the $n\times n$ identity matrix. With $\vect P_{\vect u}=\vect I_3-\vect u\vect u\trans$, $\nabla d=-\vect u$ and $\partial\vect u/\partial\vect r=-\vect P_{\vect u}/d$, the separable form~\eqref{eq:separable} gives:
 \begin{equation}
  \nabla s_i=R(\psi_i)\nabla\beta-\frac{\beta}{d}\dot R(\psi_i)\left(\vect n_i-\cos\psi_i\,\vect u\right),
  \label{eq:gradient}
@@ -58,14 +58,14 @@ Compared with~\eqref{eq:fim}, the covariance $\vect W^{-1}$ of the RSS is increa
 
 Two error structures are considered. In the first, the errors are independent between orientations, with a standard deviation $\sigma_\theta$ per tangent component, i.e., along each of the two directions in which a normal can turn. The added covariance is then diagonal, and~\eqref{eq:fim-orientation} amounts to replacing the noise variance of each orientation by:
 \begin{equation}
- {\sigma_{i,\mathrm{eff}}^2=\sigma_i^2}+\sigma_\theta^2\,\beta^2\dot R(\psi_i)^2\sin^2\psi_i.
+ \sigma_{i,\mathrm{eff}}^2=\add{\sigma^2}+\sigma_\theta^2\,\beta^2\dot R(\psi_i)^2\sin^2\psi_i.
  \label{eq:effective-variance}
 \end{equation}
 The added term is the variance $\sigma_\theta^2$ of the incidence angle multiplied by the squared sensitivity of the signal to it, since $\partial s_i/\partial\psi_i=-\beta\dot R(\psi_i)\sin\psi_i$. Orientation errors thus behave as signal-proportional noise that a longer record does not reduce. In the second structure, a single error is common to all orientations, such as an error of the angular reference of the actuator or of a rigid mount: all the normals turn by the same small rotation, with $\bm\Sigma_\theta=\sigma_\theta^2\vect I_3$, and the added covariance is no longer diagonal, because the same error affects the $K$ signals. Appendix~\ref{app:orientation} gives $\vect D$ for both structures. At the high SNR of an amplified PD, orientation errors dominate the bound, as shown next.
 
 \subsection{Numerical Study of the Bound}
 \label{subsec:design}
-The bound\add{~\eqref{eq:fim}, with the orientation errors of~\eqref{eq:effective-variance},} is now evaluated numerically, to see how the tilt, the number of orientations and the link budget interact, and to draw from it rules for the design of a receiver. The study uses the nominal indoor scenario of Table~\ref{tab:scenario}, which is independent of the testbed of Section~\ref{sec:testbed}. The response of the PD is the SQ model~\eqref{eq:sq-response} with the parameter published for a commercial amplified PD~\cite{Bastiaens2020}. The link budget is given by a single number, the SNR of an untilted PD on the floor below the LED, because\add{, with a noise level $\sigma$ common to all orientations and positions,} the transmitted power, the area of the PD and the noise level enter the bound only through the ratio $A/\sigma$. The orientations are uniformly spaced in azimuth on a cone of tilt $\theta$, with independent errors (Section~\ref{subsec:orientation-uncertainty}), and the coverage is the fraction of positions at which the bound meets the criterion of the table. Fig.~\ref{fig:sim} summarizes the results.
+The bound\add{~\eqref{eq:fim}, with the orientation errors of~\eqref{eq:effective-variance},} is now evaluated numerically, to see how the tilt, the number of orientations and the link budget interact, and to draw from it rules for the design of a receiver. The study uses the nominal indoor scenario of Table~\ref{tab:scenario}, which is independent of the testbed of Section~\ref{sec:testbed}. The response of the PD is the SQ model~\eqref{eq:sq-response} with the parameter published for a commercial amplified PD~\cite{Bastiaens2020}. The link budget is given by a single number, the SNR of an untilted PD on the floor below the LED, because the transmitted power, the area of the PD and the noise level enter the bound only through the ratio $A/\sigma$. The orientations are uniformly spaced in azimuth on a cone of tilt $\theta$, with independent errors (Section~\ref{subsec:orientation-uncertainty}), and the coverage is the fraction of positions at which the bound meets the criterion of the table. Fig.~\ref{fig:sim} summarizes the results.
 
 \begin{table}[!t]
  \centering

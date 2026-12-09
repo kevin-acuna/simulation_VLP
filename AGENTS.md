@@ -5,6 +5,7 @@
   scikit-learn 1.7.2 / scipy 1.16.3 (installed 2026-11-18 for the ML slide).
 - MATLAB R2026b available (`matlab -batch "<fn>"`, run from the folder containing the function).
 - LaTeX (TeX Live 2026: pdflatex, pdftotext, pdftoppm) and Microsoft 365 PowerPoint (COM) are installed.
+- Long heredocs through the exec tool get truncated (~200 lines): write long files with the file tool.
 
 ## OPTI-6G ArchWG presentation (`OPTI-6G/ArchWG_Presentation/`)
 Pipeline (all outputs stay inside that folder; experiment data folders are read-only):
@@ -117,3 +118,38 @@ French figures. Assets have a _fr / _en suffix (photos are shared).
    turbo colour scale 0-10 cm on both.
 3. `py -3.14 build_slides.py` -> `2026-12-08 Kevin Acuna-Condori - Principaux resultats.pptx` (FR) and
    `... - Main results.pptx` (EN); verify with the OPTI-6G `render_pptx.ps1` (-> `_render/<name>/`).
+
+## Follow-up deck with Luc, Bastien and Hongyu (`Sumary_2026/`, 2026-12-08, meeting 09/12)
+12 slides in ENGLISH, same look as the Cambridge decks (master of `CAMBRIDGE/PPTs/2026-11-03 UVSQ Follow-up
+Meeting.pptx`, cover / "Thank you" in Times New Roman, titles Helvetica 24 key word accent1 lighter 40 %, Arial).
+Recap of the 3 months (overview timeline + family photo, events, hackathon, scientific work at Cambridge, OPTI-6G
+final event at Brunel 01/12, "Thank you for the opportunity"), current work (pending lines + tentative PhD
+manuscript outline), then the paper decision asked by Bastien (contributions T1-T4 broadcast draft / E1-E6 3D
+campaign / G Globecom with their place in scenario A (one journal) and B (P1 journal, P2 conference or journal),
+outlines, comparison, open questions, proposal = B with the Rx tilt in P1 and P2 on the LED pattern).
+1. `py -3.14 make_assets.py` -> `assets/` (photos/ supplied by the user: EduTech.jpeg has EXIF orientation 8 and is
+   rotated, Steve.jpeg cropped, video posters with ffmpeg; paper_cdf.png and digital_twin_poster.png copied from
+   CAMBRIDGE/PPTs/final_meeting/assets).
+2. `py -3.14 build_deck.py` -> `2026-12-09 Follow-up meeting - Recap and next steps.pptx` (videos embedded from
+   photos/: setup.mp4 = Cambridge testbed, MicrosoftResearch.mp4 = MSR analog optical computer demo).
+3. Verify: `powershell -File ../OPTI-6G/ArchWG_Presentation/scripts/render_pptx.ps1 -PptxPath <pptx> -OutDir _render`.
+- Facts used: Steve = Prof. Steve Hranilovic (McMaster); TITAN = EPSRC hub "Platform Driving The Ultimate
+  Connectivity", led by Cambridge; hackathon = 2026 UK EduX Hackathon (InCubed x Cambridge University EdTech Society,
+  Faculty of Education), team "The San Marcos Rangers" won Challenge 1 (event dates unknown: not shown); TCOM paper
+  published Oct. 2026 (vol. 74); the Optics Express 2025 paper is Chassagne et al. (Kevin is not an author);
+  Globecom 2026 campaign (300 positions) recorded before the LED-driver repair; the new 3D campaign has no
+  cooperative K+1 data (stage 2 disabled). EuCNC 2027 (Dublin, 8-11 June): regular papers mid-Jan. 2027
+  (indicative); Globecom 2027 (Sydney, 12-16 Dec.): deadline expected early May 2027.
+- Tables: style "No Style, No Grid" + explicit top/bottom lines; give BOTH cells of an edge the same line
+  (otherwise PowerPoint keeps the "no line" of the other cell).
+- USER HAND EDIT 2026-12-09 00:17 (backup `Sumary_2026/_backup/..._user-edit_2026-12-09_0017.pptx`), PORTED into
+  build_deck.py: no digital twin on slide 2, no 'New contacts' (5), no D4.3 line (6), shorter pending lines and no
+  manuscript outline (8), T4 without numbers, E4 'done', 'contributions' bold + yellow highlight in the title (9),
+  only open questions 1-2 and NO proposal line (12): do not add them back.
+- Second round (user: less text, reference figures, above all for the paper proposals): one-line contributions with
+  one figure per source aligned with its rows (9); outline + figure plan per section, dashed 'to do' box for the
+  K study (10, 11); block diagram of the two scenarios instead of the 'Journal' / 'Length' rows (12); one figure per
+  pending line (8). Reference figures = make_assets.py FIGURES (ArchWG / Final_Event / GLOBECOM / CAMBRIDGE / VCSEL
+  figures, max 1000 px; two-panel figures cropped to the panel without the OPTI-6G target line; the Final_Event
+  tilt panel (a) is cropped below its clipped title). Before rebuilding, compare the deck with build_deck.py output
+  (text + geometry per slide) and port any new hand edit first.
