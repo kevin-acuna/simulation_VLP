@@ -514,9 +514,9 @@ called from outside the script).
   room and drone values: do not invalidate saved templates (no storage-key bump).
 
 ## Zenodo dataset of the TIM paper (`CAMBRIDGE/database_for_Zenodo/`, 2026-11-23)
-- `python build_package.py` writes `upload/` (17 files, 10.9 GB, git-ignored) = exactly what is uploaded: D1/D2/D3
+- `python build_package.py` writes `upload/` (16 files, 10.8 GB, git-ignored) = exactly what is uploaded: D1/D2/D3
   `*_RSS.csv` (X, Y, Z m, alpha, normal with alpha_0 66.5, RSS), `D1_calibration_scan_tables.zip` + 4 D1 waveform parts,
-  `D2_grid.zip`, `D3_blind_test.zip`, `R_repeated_records.zip` (session folders: tables + raw .npz), README.md (from
+  `D2_grid.zip`, `D3_blind_test.zip` (session folders: tables + raw .npz), README.md (from
   `static/`, placeholders filled from the block at the top of the script), LICENSE (CC BY 4.0), Python/MATLAB examples,
   checksums.md5. Existing zips are kept (`--force` rebuilds, ~1 min). Sessions are only read.
 - `python check_package.py [--quick]` (0 failures expected; TODO placeholders listed until authors/DOI/contact are set);
@@ -527,6 +527,24 @@ called from outside the script).
   included. The D1 calibration subset (first 14,294 records) is NOT mentioned in the README. session.json also loses
   local paths, IPs, testbed.config, former_name and z_conversion (DROP_* lists). fft/ not uploaded (fft_file column removed).
   Authors, ORCID, article reference, funding, licence and timing (open at submission vs reserved DOI) await the professor.
+  2026-12-09 (manuscript v2.0): TITLE = bib entry AcunaDataset2026 ("Single-LED, Single-Photodiode 3-D Visible Light
+  Positioning: Measurement Datasets"), CREATORS/ARTICLE ("submitted to IEEE TIM"; the published reference goes on the
+  Zenodo page, not in the README)/funding/contact from main_clean.tex; README presents R as the repeated records of
+  the noise (paper: "three datasets"), no table numbers. DOI 10.5281/zenodo.25025255 (reserved 2026-12-09) in build_package.py DOI and in AcunaDataset2026 (doi + url).
+  2026-12-09 USER DECISIONS: R (repeated-record sessions) REMOVED from the package (16 files, 10.8 GB); D3 range
+  written X, Y in [0, 1.4] m everywhere (README: "Random positions in X, Y in [0, 1.4] m", no "uniform"; folder-name
+  decoding paragraph reduced). 2026-12-09 (later): session folders published as session_<YYYYmmdd-HHMMSS> (all datasets)
+  and D3 session.json without config.region_x/y/z, so no 100-1300 remains for D3 (D2 keeps its real 0.1-1.3 m grid).
+  Dataset title (Zenodo + AcunaDataset2026 in references.bib, user 2026-12-09, mirrors the paper title): "3-D Visible
+  Light Positioning With a Single LED and a Single Reorientable Photodiode: Measurement Datasets".
+  2026-12-09 (user, last round): bias 31 V / 1.4 A confirmed (paper V-A, README, isac_colab README). Published files
+  trimmed to what the paper uses: no plan.csv/trajectory.csv; points.csv without fft_file, pass, n_acq and the
+  <f>kHz_fft_Vrms columns (D3: 500 kHz only); session.json without resumes, settle_s (README: 'after the receiver has
+  settled', no 0.5 s anywhere), wgen, scope FFT/timebase, serials, seeds; README without the 1 ppm tone-offset note.
+  Citation checked against the IEEE Reference Style Guide V 3.28.2025 (datasets with DOI: Author, Date, "Title,"
+  Source, doi: xxx.): AcunaDataset2026 = title in double braces + ". V1.0", howpublished Zenodo, month dec 2026,
+  note 'doi: \href{...}' (IEEEtran ignores the doi field; no url, so no '[Online]. Available'). README 'How to cite'
+  prints the same reference (date = build month). If Zenodo publishes in another month, update month/year + rebuild.
 
 ## Verification
 - No hardware: `python app/run.py --sim` (from `database_acquisition/`); other scripts with

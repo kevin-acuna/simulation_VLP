@@ -50,5 +50,8 @@ fprintf('OK: the published tables reproduce the D2 and D3 results of the manuscr
 end
 
 function name = folder_name(d)
+% name of the session folder in the package: session_<start time> (build_package.published_name)
 [~, name] = fileparts(d);
+parts = split(name, '_');
+name = ['session_' char(parts(2))];
 end

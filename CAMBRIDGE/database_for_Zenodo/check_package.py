@@ -21,10 +21,10 @@ import numpy as np
 OUT = Path(__file__).resolve().parent / "upload"
 # dataset: (positions, rows of points.csv, single 100-ms records, sessions)
 EXPECTED = {"D1_calibration_scan": (19881, 19881, 19881, 1), "D2_grid": (125, 1250, 1250, 2),
-            "D3_blind_test": (131, 655, 655, 2), "R_repeated_records": (47, 47, 230, 3)}
+            "D3_blind_test": (131, 655, 655, 2)}
 FILES = ({"README.md", "LICENSE.txt", "checksums.md5", "example_load_data.py", "example_load_data.m", "read_npz.m",
           "D1_calibration_scan_RSS.csv", "D2_grid_RSS.csv", "D3_blind_test_RSS.csv", "D1_calibration_scan_tables.zip",
-          "D2_grid.zip", "D3_blind_test.zip", "R_repeated_records.zip"}
+          "D2_grid.zip", "D3_blind_test.zip"}
          | {f"D1_calibration_scan_waveforms_part{i}of4.zip" for i in range(1, 5)})
 REMOVED_KEYS = {"former_name", "z_conversion", "scope_user_settings", "estimated_total_s", "estimate_breakdown",
                 "settings_file", "config_file", "kinesis_path", "ip", "address", "workspace_min_mm", "workspace_max_mm"}
@@ -105,7 +105,8 @@ def main():
     check(all(not m.startswith(("/", "\\")) and ".." not in m and "\\" not in m for m in members),
           f"{len(members)} members with relative forward-slash paths")
     check(not [m for m in members if re.search(r"__MACOSX|\.DS_Store|Thumbs\.db|desktop\.ini", m)], "no hidden files")
-    check({m.split("/")[0] for m in members} == set(EXPECTED), "top folders = the four datasets")
+    check({m.split("/")[0] for m in members} == set(EXPECTED), "top folders = the three datasets")
+    check(all(re.fullmatch(r"session_\d{8}-\d{6}", m.split("/")[1]) for m in members), "session folders session_<time>")
 
     print("Datasets")
     points = {}
@@ -123,17 +124,28 @@ def main():
             for r in pts:
                 ks[r["site_id"]].add(r["k"])
             check(all(len(v) == K for v in ks.values()), f"{s[:24]}: every position has its K = {K} orientations")
-            check("fft_file" not in fields, f"{s[:24]}: no fft_file column")
+            other = [f for f in fields if re.match(r"\d+kHz_", f) and not f.startswith("500kHz_")]
+            check(not {"fft_file", "pass", "n_acq"} & set(fields) and not [f for f in fields if "_fft_" in f]
+                  and (dataset != "D3_blind_test" or not other), f"{s[:24]}: points.csv columns (no FFT, constant or "
+                  f"{'other-tone' if dataset == 'D3_blind_test' else 'file'} columns)")
             text = json.dumps(info)
             found = sorted(REMOVED_KEYS & set(keys(info)))
             check(not found and not LOCAL.search(text), f"{s[:24]}: session.json without local paths or removed keys"
                   + (f" (found {found})" if found else ""))
-            for name in ("plan.csv", "trajectory.csv") if dataset != "D3_blind_test" else ("estimates.csv",):
-                check(base + name in index, f"{s[:24]}: {name} present")
+            expected = {"points.csv", "session.json"} | ({"estimates.csv"} if dataset == "D3_blind_test" else set())
+            present = {m[len(base):] for m in index if m.startswith(base) and not m.startswith(base + "wave/")}
+            check(present == expected, f"{s[:24]}: only {sorted(expected)} besides wave/" + ("" if present == expected
+                  else f" (found {sorted(present)})"))
+            check(not any(k.startswith(("fft_", "wgen_")) for k in keys(info.get("testbed", {})))
+                  and not {"timebase_s_div", "rot_serial", "sim_speedup", "seed", "time_points", "wgen_at_start",
+                           "settle_s", "fft_source", "mtrs_direction"}
+                  & set(keys(info)), f"{s[:24]}: no internal settings")
             for name in (n for n in index if n.startswith(base) and n.endswith(".csv")):
                 check(not LOCAL.search(index[name].read(name).decode("utf-8")), f"{name[len(dataset) + 1:][:24]}.../"
                       f"{name.rsplit('/', 1)[1]}: no local path")
             if dataset == "D3_blind_test":
+                check(not {"region_x", "region_y", "region_z"} & set(info["config"]) and "100to1300" not in base,
+                      f"{s[:24]}: no sampling region in session.json or folder name")
                 check("summary" not in info and "end" not in info and info["n_points"] == len(ks)
                       and info["n_measurements"] == len(pts), f"{s[:24]}: session counts = published positions")
                 _, est = table(index[base + "estimates.csv"].read(base + "estimates.csv"))
@@ -141,7 +153,7 @@ def main():
                 points[(dataset, s, "estimates")] = est
             pos += len(ks)
             rows += len(pts)
-            rec += sum(int(r["n_acq"]) for r in pts)
+            rec += len(pts)
             waves_ref |= {base + r["wave_file"] for r in pts}
         check((pos, rows, rec, len(sessions)) == (n_pos, n_rows, n_rec, n_sess),
               f"{dataset}: {pos} positions, {rows} rows, {rec} records, {len(sessions)} sessions")
@@ -184,15 +196,15 @@ def main():
             name = f"{dataset}/{key[1]}/{p['wave_file']}"
             z = np.load(io.BytesIO(index[name].read(name)))
             v = (z["codes"] - z["y_reference"][:, None]) * z["y_increment"][:, None] + z["y_origin"][:, None]
-            shapes &= v.shape == (int(p["n_acq"]), 1000000) and float(z["fs"]) == 1e7
-            for f in FREQS_KHZ:
+            shapes &= v.shape == (1, 1000000) and float(z["fs"]) == 1e7
+            for f in (FREQS_KHZ if dataset != "D3_blind_test" else (500,)):
                 y = lockin(v, float(z["fs"]), f * 1e3)
                 worst = max(worst, abs(y.mean() / float(p[f"{f}kHz_wave_Vrms"]) - 1))
                 if v.shape[0] > 1:
                     worst_std = max(worst_std, abs(y.std() / float(p[f"{f}kHz_wave_Vrms_std"]) - 1))
             worst = max(worst, abs(v.std() / float(p["wave_ac_rms_V"]) - 1))
         check(shapes and worst < 2e-5 and worst_std < 6e-3,
-              f"{dataset}: n_acq x 10^6 samples at 10 MSa/s; largest relative difference {worst:.1e} "
+              f"{dataset}: 1 x 10^6 samples at 10 MSa/s; largest relative difference {worst:.1e} "
               f"(6 digits written)" + (f", std {worst_std:.1e} (3 digits)" if worst_std else ""))
 
     print("README.md")
