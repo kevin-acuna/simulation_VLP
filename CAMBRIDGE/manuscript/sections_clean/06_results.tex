@@ -1,0 +1,141 @@
+This section reports the positioning accuracy, measured by the \mbox{3-D} error $\norm{\hat{\vect r}-\vect r}$, its horizontal component, the signed vertical error (positive when the estimate is above the true position) and the angle between $\hat{\vect u}$ and the true direction. The statistics are the mean, median, 90th percentile (P90) and maximum. Section~\ref{sec:analysis} then analyzes what limits the accuracy and what the system requires.
+
+% REMOVED (user, 2026-11-12): the LED calibration figure (fig_calibration.pdf) is no longer shown; its content is given in the text.
+% \begin{figure}[!t]
+%  \centering
+%  \includegraphics[width=\linewidth]{fig_calibration.pdf}
+%  \caption{LED calibration on D1 (500~kHz). (a)~Apparent Lambertian order versus emission angle, with $A$ fixed by the point closest to the axis. (b)~Mean 3-D error on D2 when $A$ and $m$ come from $N$ points of D1: regular grids over the working area, random points over the area (median and P10--P90 over 400 draws) or within 0.6~m of the LED, and $3\times3$ grids centered on the LED with the indicated spacing. Horizontal lines: full-map calibration and best possible $(A,m)$.}
+%  \label{fig:calibration}
+% \end{figure}
+
+\subsection{Receiver Models and Estimators}
+\label{subsec:res-models}
+For the PDA100A2, whose angular response was measured in~\cite{Bastiaens2020}, the published parameters are $\psi_{3\mathrm{dB}}=0.61$~rad for the SQ response~\eqref{eq:sq-response}, which therefore vanishes at $64.6^\circ$, and $m_R=1.9$ for the fitted cosine power. Table~\ref{tab:models} compares these two models and the cosine response $\cos\psi$ on D2. The profile-consistency test~\eqref{eq:shape} at the true positions does not involve $A$, $m$ or the LED pattern. Its residual $\rho$, with the stage zero fitted for each model, is lowest for SQ, and the positioning results follow the same order. The cosine response $\cos\psi$ underestimates the decay of the response with the incidence angle: it places the LED at a much larger zenith angle, and the range stage converts this into errors of 0.7--0.8~m. GLS and WLS then give no valid estimate at about ten positions. The cosine order fitted to the same device reduces the error to 8.2~cm, still more than twice that of SQ. A model that fits amplitudes reasonably well can still misrepresent their slopes (Section~\ref{subsec:fim}), and the profile-consistency test exposes it.
+With the SQ response, GLS and NLS agree, as expected at high SNR, whereas WLS ignores the correlation between ratios that share a reference and is slightly worse. Unless stated otherwise, positions are estimated in the following with the SQ response and the NLS estimator~\eqref{eq:nls}, followed by~\eqref{eq:range}.
+
+% REMOVED (user, 2026-11-12): the receiver-response figure (fig_response.pdf) is not shown; the response of the PDA100A2 is reported in Bastiaens2020.
+% \begin{figure}[!t]
+%  \centering
+%  \includegraphics[width=\linewidth]{fig_response.pdf}
+%  \caption{Angular response of the receiver: Lambertian model, cosine power and SQ model with the published parameters of the PDA100A2~\cite{Bastiaens2020}, and RSS of D2 divided by the amplitude of its position.}
+%  \label{fig:response}
+% \end{figure}
+
+\begin{table}[!t]
+ \centering
+ \caption{Receiver Models and Estimators on D2 (125 Positions, $K=10$)}
+ \label{tab:models}
+ \footnotesize
+ \setlength{\tabcolsep}{3.2pt}
+ \begin{tabular}{@{}llcccccc@{}}
+ \toprule
+ Response & Estim. & $\rho$ (\%) & Mean & P90 & Max & Vert. & Fail.\\
+ & & & (cm) & (cm) & (cm) & (cm) & \\
+ \midrule
+ $\cos\psi$ & GLS & 6.63 & 71.8 & 131.0 & 143.8 & $+67.6$ & 10\\
+ & WLS & & 76.1 & 131.9 & 144.4 & $+71.9$ & 9\\
+ & NLS & & 76.8 & 134.5 & 157.4 & $+72.1$ & 0\\
+ $\cos^{1.9}\psi$ & GLS & 1.42 & 8.20 & 12.80 & 47.70 & $-5.55$ & 0\\
+ & WLS & & 7.22 & 11.09 & 37.13 & $-5.38$ & 0\\
+ & NLS & & 8.19 & 12.81 & 47.00 & $-5.60$ & 0\\
+ SQ & GLS & 0.80 & 3.65 & 6.07 & 7.26 & $-1.58$ & 0\\
+ & WLS & & 4.10 & 7.28 & 10.34 & $+0.64$ & 0\\
+ & NLS & & \textbf{3.66} & \textbf{6.06} & \textbf{7.24} & $-1.60$ & 0\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+\subsection{Accuracy on the Regular Grid}
+\label{subsec:res-grid}
+Table~\ref{tab:ablation} retraces how the final accuracy was reached on D2, adding one model element at a time. Each row recalibrates $A$ and $m$ on D1 with the corresponding response and LED position, so that the first two rows differ from Table~\ref{tab:models}, which uses the calibrated stage zero and LED position for every response. Starting from the conventional cosine response, the nominal stage zero and the LED placed at the maximum of the D1 map, the mean error is 77.39~cm. The published cosine order brings it to 8.89~cm and the SQ response to 4.98~cm. The calibrated stage zero lowers it to 3.91~cm, mainly through the horizontal error. Finally, locating the LED by the joint fit of the D1 map gives 3.66~cm. With this model, the median error is 3.40~cm, the P90 6.06~cm and the maximum 7.24~cm.
+
+\begin{table}[!t]
+ \centering
+ \caption{From the Conventional Model to the Calibrated One (D2, NLS)}
+ \label{tab:ablation}
+ \footnotesize
+ \setlength{\tabcolsep}{2.5pt}
+ \begin{tabular}{@{}lcccc@{}}
+ \toprule
+ Model & Mean & Horiz. & Vert. & Dir.\\
+ & (cm) & (cm) & (cm) & ($^\circ$)\\
+ \midrule
+ $\cos\psi$, nominal $\alpha_0$, LED at map max. & 77.39 & 21.56 & $+72.55$ & 11.79\\
+ $+$ cosine order $m_R=1.9$ & 8.89 & 4.58 & $-5.25$ & 1.62\\
+ $+$ SQ response & 4.98 & 4.40 & $-1.23$ & 1.22\\
+ $+$ stage zero from profile-consistency test & 3.91 & 3.00 & $-1.23$ & 0.86\\
+ $+$ LED $(t_x,t_y)$ from D1 joint fit & \textbf{3.66} & 2.45 & $-1.60$ & 0.75\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+Fig.~\ref{fig:height} shows the mean \mbox{3-D}, horizontal and vertical errors at each height of D2. The error depends on the height of the receiver. It grows from 2.6~cm at the highest level, closest to the LED, to 4.4~cm at the lowest, and the vertical error drifts from zero to $-2.7$~cm. The horizontal error repeats at the same horizontal positions across heights. Both observations point to systematic model errors rather than noise, and the position of the receiver under the LED shows where they come from.
+
+Within $15^\circ$ of the LED axis the mean error is 5.2~cm, against 2.8~cm beyond $20^\circ$, although the signal is strongest there. Two effects add up. First, the LED does not follow the calibrated cosine power at small irradiance angles: between $10^\circ$ and $15^\circ$, the amplitudes fitted at the true positions of D2 lie 3.6\,\% below the model, as in the flat scan D1, which alone lengthens the estimated distance by almost 4~cm. Second, close to the axis every orientation sees the LED at nearly the same incidence angle, so that the normalized RSS profile varies little over the orientations, and the same small model errors turn into a direction error of $1.2^\circ$ instead of $0.5^\circ$. A lower receiver has more of its positions inside this cone, which explains the dependence on the height. Luminaires often depart from the Lambertian pattern~\cite{Ding2016,Bastiaens2026}, so this situation is likely to be common.
+
+\begin{figure}[!t]
+ \centering
+ \includegraphics[width=\linewidth]{fig_grid_height.pdf}
+ \caption{Error versus PD height on D2 (25 positions per height, $K=10$): mean \mbox{3-D} error, mean horizontal error and mean signed vertical error.}
+ \label{fig:height}
+\end{figure}
+
+\subsection{Number of Orientations}
+\label{subsec:res-K}
+Subsampling the ten angles of D2 into near-uniform subsets of $K$ angles shows how few orientations suffice. Fig.~\ref{fig:cdf} gives the distribution of the \mbox{3-D} error for $K=10$, 5 and 3, together with that of the blind test D3. The mean error is 3.66~cm with $K=10$, 3.73~cm with $K=5$, 3.97~cm with $K=4$ and 4.94~cm with $K=3$. Beyond $K=5$ the additional orientations do not reduce an error that is dominated by model bias. With $K=3$ the problem is exactly determined and no redundancy is left against these biases, which shows mainly in the tail of the distribution. The orientations need not be uniformly spaced either. Over all 252 subsets of five of the ten angles, most of them irregular, the mean error is 4.56~cm, and it grows with the largest azimuthal gap of the set, from 3.73~cm for the uniform subsets to 5.40~cm when half a turn is missing. A receiver that turns irregularly, or only partially, thus remains usable, provided that its orientations are known.
+
+\begin{figure}[!t]
+ \centering
+ \includegraphics[width=\linewidth]{fig_cdf.pdf}
+ \caption{Empirical cumulative distribution function (CDF) of the \mbox{3-D} error: D2 with $K=10$ and with near-uniform subsets of $K=5$ and $K=3$ angles, and the blind random test D3 ($K=5$). The legend gives the mean errors.}
+ \label{fig:cdf}
+\end{figure}
+
+\subsection{Calibration Budget}
+\label{subsec:res-budget}
+Because the direction and amplitude of every position do not depend on $A$ and $m$, the error on D2 can be recomputed exactly for any calibration. This is done here for calibrations obtained from $N_{\mathrm c}$ points of D1 with the LED position known. A regular grid over the working area reaches the accuracy of the full map with very few points: 3.54~cm with $3\times3$ points, against 3.66~cm with all 19\,881 points and with the staged calibration of Table~\ref{tab:parameters}. Random points over the area need about ten points to approach it. Concentrating the points around the LED does not work: a $3\times3$ grid with 0.2~m spacing centered on the LED gives 17~cm, and it recovers only when the spacing reaches 0.4~m. The reason is that, near the axis, the measured product decays faster than the cosine power that it follows beyond $20^\circ$: the points there push $m$ upward, and the calibration must extend to the angles at which the order is stable. No pair $(A,m)$ does better than 3.14~cm on D2, even when chosen with the ground truth. This is the floor of the single-order pattern model. The position of the LED need not be known beforehand either. Fitted on the same nine points together with $A$ and $m$, it lies 3~mm from that of Table~\ref{tab:parameters}, and the error on D2 is 3.47~cm. Nine flat-PD measurements thus provide the complete calibration of an LED.
+
+\begin{figure*}[!t]
+ \centering
+ \includegraphics[width=\textwidth]{fig_random.pdf}
+ \caption{Blind random test D3 (131 positions, $K=5$): true positions (hollow) and estimates (filled, colored by the \mbox{3-D} error), joined by their error vectors. (a)~\mbox{3-D} view; (b)~top view, with the LED (star).}
+ \label{fig:random}
+\end{figure*}
+
+\subsection{Blind Random Test}
+\label{subsec:res-blind}
+Fig.~\ref{fig:random} shows the random positions of D3 and their estimates, joined by the error vectors. On the 131 random positions of D3, estimated live with $K=5$ and the calibration frozen beforehand, the mean \mbox{3-D} error is 4.10~cm (median 3.91~cm, P90 6.73~cm, maximum 12.5~cm), with a mean horizontal error of 2.64~cm and a mean vertical error of $-1.96$~cm. The result is close to the $K=5$ subsets of D2 (3.73~cm). The error is slightly larger, and its tail longer, mainly at the outermost positions of the working area. Moreover, unlike on D2, the stage zero was not fitted on the test data. Recomputed offline with the nine-point calibration of Section~\ref{subsec:res-budget}, the mean error is 3.97~cm. The accuracy measured on the regular grid thus transfers to unseen positions.
+
+
+\subsection{The Other LEDs as Single-LED Systems}
+\label{subsec:res-leds}
+The procedure is now repeated from scratch with the three other LEDs of the room, at 300, 700 and 900~kHz, whose tones are recorded in every measurement of D1 and D2. Each is treated as a new single-LED system: its position, $A$ and $m$ are fitted on the nine points of the $3\times3$ grid of D1, as in Section~\ref{subsec:res-budget}, whereas the receiver keeps the SQ response and the stage zero of Table~\ref{tab:parameters}, which do not depend on the LED. The 125 positions of D2 are then estimated with that LED alone. No parameter is adjusted on the RSS that these LEDs give on D2, which is therefore a blind test for them.
+
+The mean \mbox{3-D} error is 7.1~cm with the 300~kHz LED, 13.0~cm with the 900~kHz LED and 24.5~cm with the 700~kHz LED, against 3.5~cm with the positioning LED calibrated in the same way (Section~\ref{subsec:res-budget}). The receiver model is not the cause: the directions that an LED gives at the known positions of D2, which do not depend on its gain or pattern, intersect at one point, its geometric position, and they pass within $0.6^\circ$ of it on average for the four LEDs alike. The cause is the LED model. The geometric position does not coincide with the calibrated one, which is the center of the pattern on the scan plane (Fig.~\ref{fig:maps}). For the 700~kHz LED the two lie 18.9~cm apart, which corresponds to a tilt of about $5.8^\circ$ of its optical axis, whereas the tilts of the 300 and 900~kHz LEDs are $0.6^\circ$ and $1.7^\circ$, and that of the positioning LED $0.8^\circ$. The model assumes a vertical axis, so a tilted LED biases the calibrated pattern, and no number of calibration points can compensate for it. The frequency of the tone plays no visible role: the noise is similar at all tones, any difference in the gain of the receiver is absorbed by the calibration of $A$, and the accuracy follows the tilt of each LED rather than its frequency. With the LED at its geometric position, triangulated at each height from the other four, the errors decrease to 6.2~cm (300~kHz), 6.6~cm (900~kHz) and 17.0~cm (700~kHz), but only a model with the LED tilt, or a realigned LED, would remove the bias~\cite{Bastiaens2026}. The 300 and 900~kHz LEDs are also seen at larger angles, up to $42^\circ$ from their axes, where one orientation approaches the cutoff of the response. The triangulated LED heights, 2.95--2.97~m, are 3--5~cm below the measured value, a discrepancy discussed in Section~\ref{subsec:res-bound}. The method thus also measures where each LED is and where it points, from the same data used for positioning.
+
+% REMOVED (user, 2026-11-13): the table of the other LEDs drew too much attention to a complementary check;
+% its content is given in the text of the subsection.
+% \begin{table*}[!t]
+%  \centering
+%  \caption[The other LEDs]{The Other LEDs, Calibrated From Nine Points of D1 and Used Alone on D2 (125 Positions, $K=10$)}
+%  \label{tab:leds}
+%  \small
+%  \setlength{\tabcolsep}{8pt}
+%  \begin{tabular}{@{}lcccc@{}}
+%  \toprule
+%  LED & 300~kHz & 700~kHz & 900~kHz & 500~kHz (reference)\\
+%  \midrule
+%  \multicolumn{5}{@{}l}{Nine-point calibration on D1:}\\
+%  \quad LED position (mm) & (1188, 1185) & (192, 509) & (1169, 232) & (281, 902)\\
+%  \quad Gain $A$ (V\,m$^2$) / order $m$ & 0.0321 / 5.97 & 0.0305 / 6.36 & 0.0264 / 5.77 & 0.0609 / 5.80\\
+%  \multicolumn{5}{@{}l}{Errors on D2 (cm):}\\
+%  \quad Mean \mbox{3-D} error & 7.08 & 24.49 & 12.96 & 3.47\\
+%  \quad Mean horizontal / vertical error & 3.00 / $+6.08$ & 16.32 / $-2.47$ & 5.13 / $+11.03$ & 2.40 / $-0.73$\\
+%  \midrule
+%  \multicolumn{5}{@{}l}{Diagnosis from the directions estimated on D2:}\\
+%  \quad Geometric position (mm) & (1205, 1176) & (317, 368) & (1195, 181) & (306, 890)\\
+%  \quad Shift / tilt & 2.0~cm / $0.6^\circ$ & 18.9~cm / $5.8^\circ$ & 5.7~cm / $1.7^\circ$ & 2.7~cm / $0.8^\circ$\\
+%  \quad Mean \mbox{3-D} error, LED at the geometric position (cm) & 6.22 & 17.00 & 6.57 & 2.92\\
+%  \bottomrule
+%  \end{tabular}
+% \end{table*}
