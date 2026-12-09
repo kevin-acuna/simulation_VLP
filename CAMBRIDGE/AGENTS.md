@@ -449,6 +449,11 @@ called from outside the script).
   'S' badge). The 9 empty / no-signal sessions of 27/11 deleted; the TIM-calibration PDF moved out of the repo to
   CAMBRIDGE/analysis/ISAC_single_LED/ (+ amp_analysis.py, bitload.py; the PDF build scripts were lost with %TEMP%,
   same computations in PPTs/colab_single_isac/make_assets.py). README rewritten (quick start, collapsible columns).
+  2026-12-09: AWG amplitude set ONLY in the soft front panel (devices.toml [awg] vpp removed; optional = strict check;
+  receiver accepts <= 1 Vpp); read at every capture -> captures.awg_vpp. New table ofdm_carriers (snr_dB, evm_pct,
+  gain_dB, bits_est = largest 2^b-QAM with uncoded BER <= target, b <= 10) + captures.bitload_est_Mbps; modem.decode
+  exports perCarrierError/Reference/Gain. 02: console summary + per-carrier SNR + figure panels + comparison of
+  the last COMPARE_LAST single sessions; LABEL -> data/isac_<date>_single_<LABEL>. 56 tests.
 - Tx amplifier test 2026-11-27 (session isac_20261127-162144, SHF S126A 29 dB, P1dB 25 dBm, then ~10 dB attenuator;
   scope MY64080105): AWG 1 Vpp (+4 dBm) overdrives the amp -> tone only +11.7 dB (not +19), H2/H3 -20/-17 dBc (no amp
   -50 dBc), OFDM/tone ratio 1.75 (linear 1.00), EVM fixed 22 % (SNR 13 dB), BER 0.09 at every pose and PD gain, although
@@ -460,6 +465,15 @@ called from outside the script).
   CombinedCriteriaMet / PositionEstimateComputed): `../../isac_colab/.venv/Scripts/python.exe make_assets.py` -> assets/*.png,
   numbers.json, ISAC_scan_summary_2026-11-23.xlsx (ICS summary.csv columns + new Goodput_Mbps, PositionError_cm from
   ToneRMS_mV: 13.9/16.1/15.7 cm); `py -3.14 build_deck.py` (imports final_meeting/build_deck.py helpers + master).
+- Meeting deck for Rizwana (2026-12-09, `PPTs/colab_single_isac/2026-12-09/`, 10 slides, English): Tx amplifier of
+  27/11, bit loading vs SNR gain, AWG level sweep (0.1-0.4 Vpp, 10 dB attenuator assumed), the two result slides of
+  Luc_slides/ (assets reused), 'limited by the model' (TIM fig_bound + D2 error arrows: 88 % of the error energy common
+  to the five heights of each xy), ML as a corrector (LISV ml_split_check numbers; FIRST CHECK on Cambridge: D3 live
+  test corrected by the inverse-distance mean of the 5 nearest D2 residuals, no tuning: mean 4.10 -> 2.48 cm, P90
+  6.73 -> 3.82 cm), joint-paper proposal for IEEE TMLCN (have / missing). Pipeline:
+  `../../../isac_colab/.venv/Scripts/python.exe make_assets.py` (assets/*.png + numbers.json) then
+  `py -3.14 build_deck.py` (helpers/master imported from Sumary_2026/build_deck.py, photo labels from
+  Luc_slides/build_slides.py) -> `PPTs/colab_single_isac/2026-12-09 ISAC next test and ML correction - Rizwana.pptx`.
 - Known risk: scope over Keysight VISA USB locked up in long database campaigns (see Incident 2026-10-13); the ICS
   capture uses :DIGitize + *OPC? (the safer pattern) but 4 MB WORD transfers. LAN socket is the fallback.
 
