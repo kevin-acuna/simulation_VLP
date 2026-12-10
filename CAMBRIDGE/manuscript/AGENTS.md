@@ -127,7 +127,7 @@
   fixed-A numbers).
 
 - 2026-12-08: co-author review reviewers/main_BB.pdf (Bastien, 59 annotations; yellow = simple, red = decisions) applied
-  with tracked changes (dd/\del). Not applied: 'Square' kept capitalized (name used by Bastiaens 2020: 'Square (SQ)'),
+  with tracked changes (\add/\del). Not applied: 'Square' kept capitalized (name used by Bastiaens 2020: 'Square (SQ)'),
   optional figure for III-D, and the proposed move of IV-A to III / IV-B,C to V (forward refs in II-IV reduced instead;
   decision left to the author). D3 range corrected to X,Y in [0.1, 1.3] m (data: 0.12-1.30 m). PDA100A2 at 20 dB:
   1.5e4 V/A, 800 kHz bandwidth (Thorlabs manual). Table IV now has a Max column.
@@ -1028,12 +1028,16 @@
 
 ## Rebuild from this directory
 
+Two manuscripts share `references.bib` and the figures (2026-12-10: `main.tex` renamed `main_tracked.tex`):
+`main_tracked.tex` (sections/, tracked changes \add / \del) and `main_clean.tex` (sections_clean/). Build into
+`.latex-build` (bibtex refuses to write outside the current folder, so run it from there):
+
 ```text
-python figures/generate_figures.py
-pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build main.tex
-bibtex build/main
-pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build main.tex
-pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build main.tex
+pdflatex -interaction=nonstopmode -halt-on-error -output-directory=.latex-build main_tracked.tex
+cd .latex-build && BIBINPUTS="..;" bibtex main_tracked && cd ..
+pdflatex -interaction=nonstopmode -halt-on-error -output-directory=.latex-build main_tracked.tex
+pdflatex -interaction=nonstopmode -halt-on-error -output-directory=.latex-build main_tracked.tex
 ```
 
-The `build` directory must exist. The manuscript PDF is `build/main.pdf`. Inspect final logs for undefined references, overfull boxes and errors, and visually inspect the active figure and rendered PDF pages. `build/reference_review` contains local PDF-page renders used to verify the source diagrams; they are not manuscript figures.
+The same for `main_clean`. PDFs: `.latex-build/main_tracked.pdf`, `.latex-build/main_clean.pdf`. Inspect the logs for
+undefined references, overfull boxes and errors. Older notes above that mention `main.tex` refer to `main_tracked.tex`.
