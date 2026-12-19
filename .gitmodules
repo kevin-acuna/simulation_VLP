@@ -7,3 +7,7 @@
 [submodule "CAMBRIDGE/isac_colab"]
 	path = CAMBRIDGE/isac_colab
 	url = https://github.com/kevin-acuna/isac_colab.git
+[submodule "2_Project_Piramid/CommunicationSoftware/CheeseProject_stm32"]
+	path = 2_Project_Piramid/CommunicationSoftware/CheeseProject_stm32
+	url = https://github.com/LucienCH/CheeseProject_stm32.git
+	branch = main
