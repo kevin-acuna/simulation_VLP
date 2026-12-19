@@ -153,3 +153,26 @@ outlines, comparison, open questions, proposal = B with the Rx tilt in P1 and P2
   figures, max 1000 px; two-panel figures cropped to the panel without the OPTI-6G target line; the Final_Event
   tilt panel (a) is cropped below its clipped title). Before rebuilding, compare the deck with build_deck.py output
   (text + geometry per slide) and port any new hand edit first.
+
+## Publication strategy (`1_PlanPapers/`, 2026-12-13)
+`Slides.pptx` = the two 09/12 paper slides saved by the user (contributions table + scenario B): keep it as is.
+`py -3.14 build_plan.py` -> `2026-12-13 Publication strategy - Scenarios.pptx` (5 slides: cover, starting point,
+scenarios A, B, C; English, same look as the 09/12 deck; figures copied into `assets/` from Sumary_2026/assets and the
+Cambridge final-meeting assets; verify with the OPTI-6G render_pptx.ps1 -> `_render/`).
+- Meeting of 09/12 (user): one single paper DISCARDED; the 09/12 two-paper split kept as an alternative; the advisors
+  want the main paper centred on localizing SEVERAL RECEIVERS AT THE SAME TIME (new receivers will be built and
+  measured simultaneously); broadcast = the means. User goal: most publications (journals and conferences) without
+  weaker papers, one story per paper (no mosaic), no paper waiting for the review of another.
+- USER HAND EDIT 13/12 23:24 (backup `_backup/..._user-edit_2026-12-13_2324.pptx`), ported into build_plan.py: no
+  building-blocks / comparison / timeline slides, no "new contributions" (M1, M2) and "rules" boxes on the starting
+  point, scenario A = two journals only (A2 timing "after the new receivers"). Do not add them back.
+- User decisions (13/12, second round): NO machine learning at all (separate, complete journal; only a one-line note
+  on the starting point); the 3D campaign dataset goes to Zenodo (DOI) and every paper cites it; the old scenario B
+  (conferences first, EuCNC) is DISCARDED; the new B = broadcast conference first, on arXiv at submission, cited by
+  the journals. The scenarios now differ only in where the broadcast method is published (inside the flagship (A),
+  fast conference + arXiv (B), its own journal (C)); the direction journal is common (A1 = B2 = C2: direction only,
+  needs only TCOM). C2 was a conference before because it was the 3D tilt + pattern rest of C1 (needs C1's distance).
+- Fast venues checked 13/12: ICC 2027 workshops (Washington, 30 May - 3 June 2027): papers 17 Jan. 2027, decision
+  7 Mar. 2027 (WS-22 Beam Engineering for 6G Communications and Sensing, WS-13 6G Connected Robotics); EuCNC 2027
+  (Dublin, 8-11 June): mid-Jan. (indicative; 2026: decision about 6 weeks after the deadline). IPIN usually late
+  April / early May; ICC 2028 (Chengdu) about 1 October 2027.
